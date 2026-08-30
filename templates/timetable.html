@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EduNest | Timetable</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        :root {
+            --bg: #f5f8fc;
+            --panel: #ffffff;
+            --border: #dce6ef;
+            --text: #172554;
+            --muted: #718096;
+            --blue: #1769e0;
+            --green: #08a58b;
+            --red: #ef4444;
+            --light-blue: #eef6ff;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 90% 5%,
+                    rgba(23,105,224,.10),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 5% 90%,
+                    rgba(8,165,139,.09),
+                    transparent 28%
+                ),
+                var(--bg);
+
+            color: var(--text);
+
+            padding: 30px;
+        }
+
+        .page {
+            width: min(1250px, 95%);
+            margin: auto;
+        }
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .header-left h1 {
+
+            font-size: 31px;
+
+            font-weight: 800;
+
+            margin-bottom: 6px;
+        }
+
+        .header-left p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+        .back-btn {
+
+            text-decoration: none;
+
+            background: white;
+
+            color: var(--blue);
+
+            padding: 10px 16px;
+
+            border-radius: 11px;
+
+            border: 1px solid var(--border);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition: .2s;
+        }
+
+        .back-btn:hover {
+
+            border-color: var(--blue);
+
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           ADD LECTURE
+        ========================================= */
+
+        .add-panel {
+
+            background: rgba(255,255,255,.95);
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            margin-bottom: 24px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(20,50,80,.06);
+        }
+
+        .add-heading {
+
+            margin-bottom: 17px;
+        }
+
+        .add-heading span {
+
+            color: var(--blue);
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.4px;
+        }
+
+        .add-heading h2 {
+
+            font-size: 18px;
+
+            margin-top: 4px;
+        }
+
+        .add-heading p {
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            margin-top: 3px;
+        }
+
+        .add-form {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr
+                1fr
+                1fr
+                1fr
+                1fr
+                auto;
+
+            gap: 10px;
+        }
+
+        .field {
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .field label {
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            margin-bottom: 5px;
+        }
+
+        .field input,
+        .field select {
+
+            width: 100%;
+
+            height: 43px;
+
+            padding: 0 11px;
+
+            background: #fbfdff;
+
+            border: 1px solid var(--border);
+
+            border-radius: 9px;
+
+            outline: none;
+
+            color: var(--text);
+
+            font-size: 11px;
+        }
+
+        .field input:focus,
+        .field select:focus {
+
+            border-color: var(--blue);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(23,105,224,.07);
+        }
+
+        .add-btn {
+
+            align-self: end;
+
+            height: 43px;
+
+            padding: 0 17px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--blue),
+                    var(--green)
+                );
+
+            color: white;
+
+            font-size: 11px;
+
+            font-weight: 750;
+
+            cursor: pointer;
+
+            white-space: nowrap;
+        }
+
+        .add-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 18px
+                rgba(23,105,224,.15);
+        }
+
+        /* =========================================
+           TIMETABLE
+        ========================================= */
+
+        .table-panel {
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 19px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 30px
+                rgba(20,50,80,.06);
+        }
+
+        .table-title {
+
+            padding: 20px 22px;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-title h2 {
+
+            font-size: 18px;
+        }
+
+        .table-title p {
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            margin-top: 4px;
+        }
+
+        .days-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+        }
+
+        .day-column {
+
+            min-height: 430px;
+
+            border-right:
+                1px solid #e8eef3;
+        }
+
+        .day-column:last-child {
+
+            border-right: none;
+        }
+
+        .day-header {
+
+            padding: 14px;
+
+            text-align: center;
+
+            background: var(--light-blue);
+
+            color: var(--blue);
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            border-bottom:
+                1px solid #dceaf4;
+        }
+
+        .day-content {
+
+            padding: 12px;
+
+        }
+
+        .class-card {
+
+            position: relative;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #f8fcff,
+                    #f2faf8
+                );
+
+            border:
+                1px solid #dbe8ee;
+
+            border-radius: 13px;
+
+            padding: 14px;
+
+            margin-bottom: 10px;
+
+            transition: .25s;
+
+            animation: cardIn .45s ease;
+        }
+
+        .class-card:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 9px 20px
+                rgba(20,50,80,.08);
+
+            border-color:
+                #bcd4e4;
+        }
+
+        .class-subject {
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            color: var(--text);
+
+            margin-bottom: 7px;
+
+            padding-right: 25px;
+        }
+
+        .class-time {
+
+            display: inline-block;
+
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+            background: #eaf4ff;
+
+            color: var(--blue);
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            margin-bottom: 9px;
+        }
+
+        .class-detail {
+
+            color: var(--muted);
+
+            font-size: 10px;
+
+            line-height: 1.7;
+        }
+
+        .class-detail strong {
+
+            color: #526070;
+        }
+
+        .delete-form {
+
+            position: absolute;
+
+            top: 10px;
+
+            right: 10px;
+        }
+
+        .delete-btn {
+
+            border: none;
+
+            width: 25px;
+
+            height: 25px;
+
+            border-radius: 7px;
+
+            background: #fff1f2;
+
+            color: var(--red);
+
+            cursor: pointer;
+
+            font-size: 11px;
+
+            opacity: 0;
+
+            transition: .2s;
+        }
+
+        .class-card:hover .delete-btn {
+
+            opacity: 1;
+        }
+
+        .delete-btn:hover {
+
+            background: #fee2e2;
+        }
+
+        .empty-day {
+
+            min-height: 360px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            color: #a6b2bf;
+
+            text-align: center;
+
+            font-size: 11px;
+        }
+
+        .empty-day-icon {
+
+            font-size: 28px;
+
+            margin-bottom: 7px;
+
+            opacity: .7;
+        }
+
+        /* =========================================
+           EMPTY
+        ========================================= */
+
+        .empty-state {
+
+            padding: 65px 20px;
+
+            text-align: center;
+
+            color: var(--muted);
+        }
+
+        .empty-state-icon {
+
+            font-size: 45px;
+
+            margin-bottom: 10px;
+        }
+
+        .empty-state h3 {
+
+            color: var(--text);
+
+            font-size: 17px;
+
+            margin-bottom: 5px;
+        }
+
+        .empty-state p {
+
+            font-size: 11px;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .footer {
+
+            text-align: center;
+
+            color: #8b9aaa;
+
+            font-size: 10px;
+
+            margin-top: 25px;
+
+            padding-bottom: 10px;
+        }
+
+        /* =========================================
+           ANIMATION
+        ========================================= */
+
+        @keyframes cardIn {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(10px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media(max-width:1100px) {
+
+            .add-form {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+            .add-btn {
+
+                width: 100%;
+            }
+
+            .days-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .day-column:nth-child(2n) {
+
+                border-right: none;
+            }
+
+            .day-column {
+
+                border-bottom:
+                    1px solid #e8eef3;
+            }
+        }
+
+        @media(max-width:650px) {
+
+            body {
+
+                padding: 18px;
+            }
+
+            .header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 12px;
+            }
+
+            .header-left h1 {
+
+                font-size: 25px;
+            }
+
+            .add-form {
+
+                grid-template-columns: 1fr;
+            }
+
+            .days-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .day-column {
+
+                border-right: none;
+            }
+
+            .day-column:last-child {
+
+                border-bottom: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <div class="header">
+
+        <div class="header-left">
+
+            <h1>
+                🗓️ My Timetable
+            </h1>
+
+            <p>
+                Plan your classes and stay organized throughout the week.
+            </p>
+
+        </div>
+
+
+        <a
+            href="/dashboard"
+            class="back-btn">
+
+            ← Dashboard
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =========================================
+         ADD LECTURE
+    ========================================== -->
+
+    <section class="add-panel">
+
+        <div class="add-heading">
+
+            <span>
+                TIMETABLE MANAGER
+            </span>
+
+            <h2>
+                Add New Lecture
+            </h2>
+
+            <p>
+                Add your class details and they will appear in your weekly timetable.
+            </p>
+
+        </div>
+
+
+        <form
+            action="/add_timetable"
+            method="POST"
+            class="add-form">
+
+
+            <!-- DAY -->
+
+            <div class="field">
+
+                <label for="day_name">
+                    Day
+                </label>
+
+                <select
+                    id="day_name"
+                    name="day_name"
+                    required>
+
+                    <option value="">
+                        Select Day
+                    </option>
+
+                    <option value="Monday">
+                        Monday
+                    </option>
+
+                    <option value="Tuesday">
+                        Tuesday
+                    </option>
+
+                    <option value="Wednesday">
+                        Wednesday
+                    </option>
+
+                    <option value="Thursday">
+                        Thursday
+                    </option>
+
+                    <option value="Friday">
+                        Friday
+                    </option>
+
+                    <option value="Saturday">
+                        Saturday
+                    </option>
+
+                    <option value="Sunday">
+                        Sunday
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- START TIME -->
+
+            <div class="field">
+
+                <label for="start_time">
+                    Start Time
+                </label>
+
+                <input
+                    type="time"
+                    id="start_time"
+                    name="start_time"
+                    required>
+
+            </div>
+
+
+            <!-- END TIME -->
+
+            <div class="field">
+
+                <label for="end_time">
+                    End Time
+                </label>
+
+                <input
+                    type="time"
+                    id="end_time"
+                    name="end_time"
+                    required>
+
+            </div>
+
+
+            <!-- SUBJECT -->
+
+            <div class="field">
+
+                <label for="subject">
+                    Subject
+                </label>
+
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="e.g. Python"
+                    maxlength="100"
+                    required>
+
+            </div>
+
+
+            <!-- ROOM -->
+
+            <div class="field">
+
+                <label for="room">
+                    Room
+                </label>
+
+                <input
+                    type="text"
+                    id="room"
+                    name="room"
+                    placeholder="e.g. Lab 2"
+                    maxlength="50">
+
+            </div>
+
+
+            <!-- FACULTY -->
+
+            <div class="field">
+
+                <label for="faculty">
+                    Faculty
+                </label>
+
+                <input
+                    type="text"
+                    id="faculty"
+                    name="faculty"
+                    placeholder="Faculty name"
+                    maxlength="100">
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="add-btn">
+
+                ＋ Add Lecture
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+
+    <!-- =========================================
+         TIMETABLE
+    ========================================== -->
+
+    <section class="table-panel">
+
+
+        <div class="table-title">
+
+            <h2>
+                📚 Weekly Schedule
+            </h2>
+
+            <p>
+                Your saved lectures are shown day-wise.
+            </p>
+
+        </div>
+
+
+        {% set days = [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ] %}
+
+
+        <div class="days-grid">
+
+
+            {% for day in days %}
+
+
+            <div class="day-column">
+
+
+                <div class="day-header">
+
+                    {{ day }}
+
+                </div>
+
+
+                <div class="day-content">
+
+
+                    {% set found = namespace(value=false) %}
+
+
+                    {% for item in timetable %}
+
+
+                        {#
+                            DATABASE ORDER:
+
+                            item[0] = id
+                            item[1] = user_id
+                            item[2] = day_name
+                            item[3] = start_time
+                            item[4] = end_time
+                            item[5] = subject
+                            item[6] = room
+                            item[7] = faculty
+                        #}
+
+
+                        {% if item[2] == day %}
+
+                            {% set found.value = true %}
+
+
+                            <div class="class-card">
+
+
+                                <div class="class-subject">
+
+                                    {{ item[5] }}
+
+                                </div>
+
+
+                                <div class="class-time">
+
+                                    ⏰ {{ item[3] }} - {{ item[4] }}
+
+                                </div>
+
+
+                                {% if item[6] %}
+
+                                    <div class="class-detail">
+
+                                        🏫
+                                        <strong>Room:</strong>
+                                        {{ item[6] }}
+
+                                    </div>
+
+                                {% endif %}
+
+
+                                {% if item[7] %}
+
+                                    <div class="class-detail">
+
+                                        👨‍🏫
+                                        <strong>Faculty:</strong>
+                                        {{ item[7] }}
+
+                                    </div>
+
+                                {% endif %}
+
+
+                                <form
+                                    class="delete-form"
+                                    action="/delete_timetable/{{ item[0] }}"
+                                    method="GET"
+                                    onsubmit="return confirm('Delete this lecture?');">
+
+                                    <button
+                                        type="submit"
+                                        class="delete-btn"
+                                        title="Delete">
+
+                                        🗑
+
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+
+
+                        {% endif %}
+
+
+                    {% endfor %}
+
+
+                    {% if not found.value %}
+
+
+                        <div class="empty-day">
+
+                            <div class="empty-day-icon">
+                                📖
+                            </div>
+
+                            No lectures
+
+                        </div>
+
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <div class="footer">
+
+        EduNest · Your All-in-One Student Companion ✨
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

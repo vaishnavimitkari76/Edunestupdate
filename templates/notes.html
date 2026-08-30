@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduNest | Notes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        :root {
+            --bg: #0f1117;
+            --panel: #171a21;
+            --panel2: #1c2028;
+            --editor: #12151b;
+            --border: #292e38;
+            --text: #e8eaed;
+            --muted: #8b93a1;
+            --blue: #5b8def;
+            --green: #4caf86;
+            --orange: #d69e4b;
+            --red: #d66b72;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 85% 5%, rgba(91,141,239,.12), transparent 25%),
+                radial-gradient(circle at 5% 90%, rgba(76,175,134,.08), transparent 25%),
+                var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .glow {
+            position: fixed;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: .18;
+            pointer-events: none;
+            z-index: -1;
+            animation: floatGlow 9s ease-in-out infinite alternate;
+        }
+
+        .glow-one {
+            background: #4677d8;
+            right: 100px;
+            top: 100px;
+        }
+
+        .glow-two {
+            background: #3c9b78;
+            left: 120px;
+            bottom: 50px;
+            animation-delay: 3s;
+        }
+
+        @keyframes floatGlow {
+            from {
+                transform: translate(0,0);
+            }
+
+            to {
+                transform: translate(35px,-25px);
+            }
+        }
+
+        .container {
+            width: min(1200px, 92%);
+            margin: auto;
+            padding: 30px 0 50px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            animation: slideDown .6s ease;
+        }
+
+        .brand h1 {
+            font-size: 30px;
+            letter-spacing: -.7px;
+        }
+
+        .brand h1 span {
+            color: var(--blue);
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #cbd1db;
+            border: 1px solid var(--border);
+            background: rgba(23,26,33,.85);
+            padding: 10px 16px;
+            border-radius: 11px;
+            transition: .25s;
+        }
+
+        .back-btn:hover {
+            border-color: var(--blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            animation: fadeIn .7s ease;
+        }
+
+        .search {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 11px;
+            color: var(--muted);
+        }
+
+        .search input {
+            width: 100%;
+            height: 43px;
+            padding: 0 15px 0 40px;
+            background: var(--panel);
+            color: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            outline: none;
+            transition: .25s;
+        }
+
+        .search input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(91,141,239,.10);
+        }
+
+        .filter {
+            height: 43px;
+            min-width: 200px;
+            padding: 0 12px;
+            background: var(--panel);
+            color: #cbd1db;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            outline: none;
+        }
+
+        .new-btn {
+            border: none;
+            background: var(--blue);
+            color: white;
+            padding: 0 18px;
+            border-radius: 11px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .new-btn:hover {
+            background: #6d9af2;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(91,141,239,.18);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 13px;
+            margin-bottom: 28px;
+        }
+
+        .stat {
+            background: rgba(23,26,33,.92);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 17px;
+            transition: .3s;
+            animation: cardIn .7s ease;
+        }
+
+        .stat:hover {
+            transform: translateY(-4px);
+            border-color: #394252;
+        }
+
+        .stat-icon {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            margin-top: 3px;
+        }
+
+        .creator {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,.18);
+            animation: cardIn .8s ease;
+        }
+
+        .creator-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .creator-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: rgba(91,141,239,.12);
+            color: var(--blue);
+            font-size: 20px;
+        }
+
+        .creator-header h2 {
+            font-size: 16px;
+        }
+
+        .creator-header p {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .creator-body {
+            padding: 20px;
+            background: var(--editor);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .form-group {
+            width: 100%;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .creator input[type="text"],
+        .creator select {
+            width: 100%;
+            height: 43px;
+            padding: 0 13px;
+            background: #171a20;
+            color: #e5e7eb;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+        }
+
+        .creator input[type="text"]:focus,
+        .creator select:focus,
+        .creator textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 2px rgba(91,141,239,.08);
+        }
+
+        .creator textarea {
+            width: 100%;
+            height: 180px;
+            margin-top: 10px;
+            padding: 16px;
+            resize: vertical;
+            background:
+                linear-gradient(
+                    rgba(255,255,255,.025) 1px,
+                    transparent 1px
+                ),
+                #12151b;
+            background-size: 100% 28px;
+            color: #dfe3ea;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            line-height: 28px;
+        }
+
+        .creator-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            gap: 15px;
+        }
+
+        .attachments {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .upload {
+            position: relative;
+            overflow: hidden;
+            padding: 9px 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--muted);
+            background: var(--panel);
+            font-size: 11px;
+            cursor: pointer;
+            transition: .2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .upload:hover {
+            color: white;
+            border-color: var(--blue);
+            background: #1c2028;
+        }
+
+        .upload input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-name {
+            color: #8eaef0;
+            font-size: 10px;
+            margin-top: 6px;
+            min-height: 14px;
+        }
+
+        .save-btn {
+            border: none;
+            background: var(--green);
+            color: white;
+            padding: 10px 17px;
+            border-radius: 9px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: .25s;
+            white-space: nowrap;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76,175,134,.18);
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .section-heading h2 {
+            font-size: 18px;
+        }
+
+        .section-heading span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .notes-list {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 15px;
+        }
+
+        .note-card {
+            position: relative;
+            min-height: 235px;
+            padding: 20px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: .3s ease;
+            animation: cardIn .7s ease;
+        }
+
+        .note-card:hover {
+            transform: translateY(-7px);
+            border-color: #414958;
+            box-shadow: 0 18px 35px rgba(0,0,0,.25);
+        }
+
+        .note-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--blue);
+        }
+
+        .note-card:nth-child(2)::before {
+            background: var(--green);
+        }
+
+        .note-card:nth-child(3)::before {
+            background: var(--orange);
+        }
+
+        .note-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .note-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #20252e;
+            font-size: 19px;
+        }
+
+        .pin {
+            color: var(--orange);
+            font-size: 15px;
+            text-decoration: none;
+        }
+
+        .note-card h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+            color: #e6e8ec;
+        }
+
+        .note-card p {
+            color: #9299a6;
+            font-size: 12px;
+            line-height: 1.7;
+            min-height: 70px;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+
+        .tags {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 13px;
+        }
+
+        .tag {
+            padding: 5px 8px;
+            border-radius: 20px;
+            background: #20242c;
+            color: #939aa7;
+            font-size: 9px;
+        }
+
+        .note-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #252a32;
+            margin-top: 15px;
+            padding-top: 11px;
+        }
+
+        .note-info {
+            color: #717987;
+            font-size: 10px;
+        }
+
+        .note-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .delete-btn {
+            color: var(--red);
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 650;
+        }
+
+        .delete-btn:hover {
+            color: #ef858b;
+        }
+
+        .attachment-links {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .attachment-link {
+            padding: 6px 9px;
+            border-radius: 20px;
+            background: #20242c;
+            color: #8eaef0;
+            font-size: 9px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: .2s;
+        }
+
+        .attachment-link:hover {
+            color: white;
+            border-color: #3d4655;
+        }
+
+        .note-image {
+            display: block;
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+            border-radius: 9px;
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .note-image:hover {
+            transform: scale(1.01);
+            border-color: var(--blue);
+        }
+
+        .empty {
+            grid-column: 1/-1;
+            padding: 60px 20px;
+            text-align: center;
+            background: var(--panel);
+            border: 1px dashed #353b46;
+            border-radius: 16px;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+            opacity: .8;
+        }
+
+        .empty h3 {
+            margin-bottom: 5px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #606774;
+            font-size: 10px;
+            margin-top: 35px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width:950px) {
+            .stats {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .notes-list {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media(max-width:650px) {
+            .container {
+                width: 94%;
+                padding-top: 20px;
+            }
+
+            .header {
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .brand h1 {
+                font-size: 24px;
+            }
+
+            .toolbar {
+                flex-wrap: wrap;
+            }
+
+            .search {
+                flex-basis: 100%;
+            }
+
+            .filter {
+                flex: 1;
+            }
+
+            .new-btn {
+                height: 43px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .creator-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .notes-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:450px) {
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat {
+                padding: 13px;
+            }
+
+            .back-btn {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="glow glow-one"></div>
+<div class="glow glow-two"></div>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="brand">
+            <h1>📚 EduNest <span>Notes</span></h1>
+            <p>Your digital study workspace.</p>
+        </div>
+
+        <a href="/dashboard" class="back-btn">
+            ← Dashboard
+        </a>
+    </div>
+
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+
+        <div class="search">
+            <span class="search-icon">🔍</span>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search notes..."
+                onkeyup="filterNotes()">
+        </div>
+
+
+        <select
+            class="filter"
+            id="subjectFilter"
+            onchange="filterNotes()">
+
+            <option value="all">All Subjects</option>
+
+            {% set filter_subjects = [] %}
+
+            {% for note in notes %}
+                {% if note[4] and note[4] not in filter_subjects %}
+                    {% set _ = filter_subjects.append(note[4]) %}
+                {% endif %}
+            {% endfor %}
+
+            {% for subject in filter_subjects %}
+                <option value="{{ subject|lower }}">
+                    {{ subject }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+
+        <button
+            type="button"
+            class="new-btn"
+            onclick="openEditor()">
+
+            + New Note
+
+        </button>
+
+    </div>
+
+
+    <!-- STATS -->
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-icon">📝</div>
+            <div class="stat-label">Total Notes</div>
+
+            <div class="stat-value">
+                {{ notes|length }}
+            </div>
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">📌</div>
+
+            <div class="stat-label">
+                Pinned
+            </div>
+
+            <div class="stat-value">
+
+                {% set pinned_count = namespace(value=0) %}
+
+                {% for note in notes %}
+
+                    {% if note[8] == 1 %}
+
+                        {% set pinned_count.value = pinned_count.value + 1 %}
+
+                    {% endif %}
+
+                {% endfor %}
+
+                {{ pinned_count.value }}
+
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">📎</div>
+
+            <div class="stat-label">
+                Attachments
+            </div>
+
+            <div class="stat-value">
+                {{ attachment_count|default(0) }}
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">📚</div>
+
+            <div class="stat-label">
+                Subjects
+            </div>
+
+            <div class="stat-value">
+
+                {% set subjects = [] %}
+
+                {% for note in notes %}
+
+                    {% if note[4] and note[4] not in subjects %}
+
+                        {% set _ = subjects.append(note[4]) %}
+
+                    {% endif %}
+
+                {% endfor %}
+
+                {{ subjects|length }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTE CREATOR -->
+
+    <div class="creator" id="editor">
+
+        <div class="creator-header">
+
+            <div class="creator-icon">
+                ✍️
+            </div>
+
+            <div>
+
+                <h2>Create New Note</h2>
+
+                <p>
+                    Write, organize and save your study material.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="creator-body">
+
+            <form
+                action="{{ url_for('add_note') }}"
+                method="POST"
+                enctype="multipart/form-data"
+                id="noteForm">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="title">
+                            Note Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="Enter note title..."
+                            autocomplete="off"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="subject">
+                            Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            id="subject"
+                            name="subject"
+                            placeholder="Enter any subject..."
+                            maxlength="100"
+                            autocomplete="off"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <textarea
+                    name="description"
+                    placeholder="Start writing your notes here..."
+                    required></textarea>
+
+
+                <div class="creator-bottom">
+
+                    <div>
+
+                        <div class="attachments">
+
+                            <label class="upload">
+
+                                📷 Add Image
+
+                                <input
+                                    type="file"
+                                    id="imageFile"
+                                    name="image_file"
+                                    accept="image/png,image/jpeg,image/jpg,image/webp">
+
+                            </label>
+
+
+                            <label class="upload">
+
+                                📎 Attach File
+
+                                <input
+                                    type="file"
+                                    id="attachmentFile"
+                                    name="attachment_file"
+                                    accept=".pdf,.doc,.docx,.txt">
+
+                            </label>
+
+                        </div>
+
+
+                        <div
+                            id="imageFileName"
+                            class="file-name">
+                        </div>
+
+
+                        <div
+                            id="attachmentFileName"
+                            class="file-name">
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="save-btn"
+                        id="saveButton">
+
+                        💾 Save Note
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTES -->
+
+    <div class="section-heading">
+
+        <h2>🗂️ Your Notes</h2>
+
+        <span>
+            {{ notes|length }} notes
+        </span>
+
+    </div>
+
+
+    <div
+        class="notes-list"
+        id="notesList">
+
+        {% if notes %}
+
+            {% for note in notes %}
+
+            <!--
+                CORRECT DATABASE ORDER:
+
+                note[0] = id
+                note[1] = user_id
+                note[2] = title
+                note[3] = content
+                note[4] = subject
+                note[5] = created_at
+                note[6] = image_file
+                note[7] = attachment_file
+                note[8] = is_pinned
+            -->
+
+            <div
+                class="note-card"
+
+                data-search="{{ note[2]|default('')|lower }} {{ note[3]|default('')|lower }} {{ note[4]|default('')|lower }}"
+
+                data-subject="{{ note[4]|default('')|lower }}">
+
+
+                <div class="note-top">
+
+                    <div class="note-icon">
+                        📝
+                    </div>
+
+
+                    {% if note[8] == 1 %}
+
+                        <a
+                            href="{{ url_for('toggle_pin_note', id=note[0]) }}"
+                            class="pin"
+                            title="Unpin note">
+
+                            📌
+
+                        </a>
+
+                    {% else %}
+
+                        <a
+                            href="{{ url_for('toggle_pin_note', id=note[0]) }}"
+                            class="pin"
+                            title="Pin note">
+
+                            📍
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+
+                <h3>
+                    {{ note[2] }}
+                </h3>
+
+
+                <p>
+                    {{ note[3] }}
+                </p>
+
+
+                <!-- IMAGE -->
+
+                {% if note[6] %}
+
+                    <a
+                        href="{{ url_for('note_image', filename=note[6]) }}"
+                        target="_blank">
+
+                        <img
+                            src="{{ url_for('note_image', filename=note[6]) }}"
+                            class="note-image"
+                            alt="Attached Note Image">
+
+                    </a>
+
+                {% endif %}
+
+
+                <!-- TAGS -->
+
+                <div class="tags">
+
+                    {% if note[4] %}
+
+                        <span class="tag">
+                            📚 {{ note[4] }}
+                        </span>
+
+                    {% endif %}
+
+
+                    {% if note[6] %}
+
+                        <span class="tag">
+                            🖼️ Image
+                        </span>
+
+                    {% endif %}
+
+
+                    {% if note[7] %}
+
+                        <span class="tag">
+                            📎 File
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ATTACHMENTS -->
+
+                {% if note[6] or note[7] %}
+
+                    <div class="attachment-links">
+
+
+                        {% if note[6] %}
+
+                            <a
+                                href="{{ url_for('note_image', filename=note[6]) }}"
+                                target="_blank"
+                                class="attachment-link">
+
+                                🖼️ View Image
+
+                            </a>
+
+                        {% endif %}
+
+
+                        {% if note[7] %}
+
+                            <a
+                                href="{{ url_for('note_file', filename=note[7]) }}"
+                                target="_blank"
+                                class="attachment-link">
+
+                                📎 Open File
+
+                            </a>
+
+                        {% endif %}
+
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- BOTTOM -->
+
+                <div class="note-bottom">
+
+                    <span class="note-info">
+
+                        {% if note[5] %}
+
+                            {{ note[5] }}
+
+                        {% else %}
+
+                            EduNest Notebook
+
+                        {% endif %}
+
+                    </span>
+
+
+                    <div class="note-actions">
+
+                        <a
+                            href="{{ url_for('delete_note', id=note[0]) }}"
+                            class="delete-btn"
+                            onclick="return confirm('Delete this note?')">
+
+                            🗑 Delete
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    📖
+                </div>
+
+                <h3>
+                    No notes yet
+                </h3>
+
+                <p>
+                    Start your digital notebook by creating your first note.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="footer">
+        EduNest · Digital Student Workspace
+    </div>
+
+</div>
+
+
+<script>
+
+function openEditor() {
+
+    const editor =
+        document.getElementById("editor");
+
+    editor.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+
+    setTimeout(function() {
+
+        const title =
+            editor.querySelector(
+                'input[name="title"]'
+            );
+
+        if (title) {
+            title.focus();
+        }
+
+    }, 500);
+}
+
+
+
+function filterNotes() {
+
+    const searchValue =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const selectedSubject =
+        document
+        .getElementById("subjectFilter")
+        .value
+        .toLowerCase();
+
+
+    const cards =
+        document.querySelectorAll(".note-card");
+
+
+    cards.forEach(function(card) {
+
+        const searchText =
+            card.dataset.search || "";
+
+
+        const subject =
+            card.dataset.subject || "";
+
+
+        const matchesSearch =
+            searchText.includes(searchValue);
+
+
+        const matchesSubject =
+            selectedSubject === "all" ||
+            subject === selectedSubject;
+
+
+        if (
+            matchesSearch &&
+            matchesSubject
+        ) {
+
+            card.style.display = "";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+
+
+document
+.getElementById("imageFile")
+.addEventListener(
+    "change",
+    function() {
+
+        const display =
+            document.getElementById(
+                "imageFileName"
+            );
+
+
+        if (this.files.length > 0) {
+
+            display.textContent =
+                "Selected image: " +
+                this.files[0].name;
+
+        } else {
+
+            display.textContent = "";
+
+        }
+
+    }
+);
+
+
+
+document
+.getElementById("attachmentFile")
+.addEventListener(
+    "change",
+    function() {
+
+        const display =
+            document.getElementById(
+                "attachmentFileName"
+            );
+
+
+        if (this.files.length > 0) {
+
+            display.textContent =
+                "Selected file: " +
+                this.files[0].name;
+
+        } else {
+
+            display.textContent = "";
+
+        }
+
+    }
+);
+
+
+
+document
+.getElementById("noteForm")
+.addEventListener(
+    "submit",
+    function() {
+
+        const button =
+            document.getElementById(
+                "saveButton"
+            );
+
+
+        button.disabled = true;
+
+        button.innerHTML =
+            "⏳ Saving...";
+
+    }
+);
+
+</script>
+
+</body>
+</html>

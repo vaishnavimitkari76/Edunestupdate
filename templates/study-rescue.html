@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduNest | Study Rescue</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 30px;
+            background: #f4f7f8;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: auto;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .top h1 {
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+
+        .top p {
+            color: #78909c;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #455a64;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 10px;
+        }
+
+        .hero {
+            background: linear-gradient(
+                135deg,
+                #37474f,
+                #607d8b
+            );
+
+            color: white;
+            border-radius: 24px;
+            padding: 32px;
+
+            display: grid;
+            grid-template-columns: 1fr 260px;
+            gap: 25px;
+
+            box-shadow: 0 18px 40px rgba(38,50,56,.15);
+
+            margin-bottom: 22px;
+        }
+
+        .hero h2 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #e4eaed;
+            line-height: 1.6;
+            font-size: 14px;
+            max-width: 650px;
+        }
+
+        .risk-circle {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+
+            margin: auto;
+
+            background: rgba(255,255,255,.10);
+
+            border: 8px solid rgba(255,255,255,.18);
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .risk-circle strong {
+            font-size: 42px;
+        }
+
+        .risk-circle span {
+            font-size: 12px;
+            color: #dce3e6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(38,50,56,.07);
+        }
+
+        .card .icon {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .card p {
+            color: #78909c;
+            font-size: 13px;
+        }
+
+        .priority {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 28px rgba(38,50,56,.08);
+            margin-bottom: 22px;
+        }
+
+        .priority h2 {
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .priority-box {
+            margin-top: 15px;
+            padding: 20px;
+            border-radius: 15px;
+            background: #f1f4f5;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .status {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .critical {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .warning {
+            background: #fff8e1;
+            color: #ef6c00;
+        }
+
+        .stable {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 18px;
+        }
+
+        .task-card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 10px 25px rgba(38,50,56,.07);
+        }
+
+        .task-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .task {
+            padding: 13px;
+            border-radius: 12px;
+            background: #f6f8f9;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .empty {
+            color: #90a4ae;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .task-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+
+        <div>
+            <h1>🚨 Study Rescue Mode</h1>
+
+            <p>
+                Academic recovery command center for {{ username }}
+            </p>
+        </div>
+
+        <a href="/dashboard" class="back-btn">
+            ← Dashboard
+        </a>
+
+    </div>
+
+
+    <div class="hero">
+
+        <div>
+
+            <span class="status
+                {% if rescue_level == 'CRITICAL' %}
+                    critical
+                {% elif rescue_level == 'WARNING' %}
+                    warning
+                {% else %}
+                    stable
+                {% endif %}
+            ">
+                {{ rescue_level }}
+            </span>
+
+            <h2>
+                Let's get you back on track.
+            </h2>
+
+            <p>
+                {{ rescue_message }}
+                Rescue Mode analyses your current academic
+                workload and points you toward the most
+                important action first.
+            </p>
+
+        </div>
+
+        <div class="risk-circle">
+
+            <strong>{{ risk }}</strong>
+
+            <span>RESCUE SCORE</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">📊</div>
+            <h3>{{ attendance_percentage }}%</h3>
+            <p>Attendance</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📝</div>
+            <h3>{{ pending_assignments|length }}</h3>
+            <p>Pending Assignments</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⏰</div>
+            <h3>{{ pending_reminders|length }}</h3>
+            <p>Pending Reminders</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔥</div>
+            <h3>{{ current_streak }}</h3>
+            <p>Current Study Streak</p>
+        </div>
+
+    </div>
+
+
+    <div class="priority">
+
+        <h2>🎯 Your First Priority</h2>
+
+        <p>
+            Don't try to fix everything at once.
+            Start here:
+        </p>
+
+        <div class="priority-box">
+            {{ priority_task }}
+        </div>
+
+    </div>
+
+
+    <div class="task-grid">
+
+        <div class="task-card">
+
+            <h3>📝 Assignment Pressure</h3>
+
+            {% if pending_assignments %}
+
+                {% for assignment in pending_assignments[:5] %}
+
+                    <div class="task">
+
+                        <strong>
+                            {{ assignment[1] }}
+                        </strong>
+
+                        <br>
+
+                        {{ assignment[2] }}
+
+                        · Due {{ assignment[3] }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty">
+                    No pending assignments 🎉
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="task-card">
+
+            <h3>⏰ Reminder Pressure</h3>
+
+            {% if pending_reminders %}
+
+                {% for reminder in pending_reminders[:5] %}
+
+                    <div class="task">
+
+                        <strong>
+                            {{ reminder[1] }}
+                        </strong>
+
+                        <br>
+
+                        {{ reminder[2] }}
+
+                        {% if reminder[4] %}
+                            · {{ reminder[4] }}
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty">
+                    No pending reminders 🎉
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="task-card">
+
+            <h3>🎯 Today's Missions</h3>
+
+            {% if today_missions %}
+
+                {% for mission in today_missions %}
+
+                    <div class="task">
+
+                        {% if mission[2] == 1 %}
+                            ✅
+                        {% else %}
+                            ⏳
+                        {% endif %}
+
+                        {{ mission[1] }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty">
+                    No missions added today.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="task-card">
+
+            <h3>🔥 Streak Recovery</h3>
+
+            <div class="task">
+
+                Current streak:
+                <strong>{{ current_streak }} days</strong>
+
+            </div>
+
+            <div class="task">
+
+                Best streak:
+                <strong>{{ best_streak }} days</strong>
+
+            </div>
+
+            <div class="task">
+
+                Keep your next study session consistent
+                to protect your streak.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

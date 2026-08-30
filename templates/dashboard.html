@@ -1,0 +1,2804 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduNest | Dashboard</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            min-height: 100vh;
+
+            color: #172554;
+
+            background:
+                radial-gradient(
+                    circle at 90% 5%,
+                    rgba(23,105,224,0.10),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 5% 90%,
+                    rgba(8,165,139,0.10),
+                    transparent 30%
+                ),
+                #f4f8fb;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================================
+           ANIMATED BACKGROUND
+        ========================================= */
+
+        .bg-shape {
+
+            position: fixed;
+
+            border-radius: 50%;
+
+            filter: blur(70px);
+
+            opacity: .22;
+
+            z-index: -1;
+
+            pointer-events: none;
+
+            animation:
+                floating 10s ease-in-out infinite alternate;
+        }
+
+
+        .shape-one {
+
+            width: 230px;
+            height: 230px;
+
+            background: #7dd3fc;
+
+            top: 80px;
+            right: 160px;
+        }
+
+
+        .shape-two {
+
+            width: 190px;
+            height: 190px;
+
+            background: #5eead4;
+
+            bottom: 80px;
+            left: 250px;
+
+            animation-delay: 2s;
+        }
+
+
+        .shape-three {
+
+            width: 170px;
+            height: 170px;
+
+            background: #93c5fd;
+
+            top: 50%;
+            right: -50px;
+
+            animation-delay: 4s;
+        }
+
+
+        @keyframes floating {
+
+            0% {
+                transform: translate(0,0);
+            }
+
+            50% {
+                transform: translate(20px,-18px);
+            }
+
+            100% {
+                transform: translate(-15px,20px);
+            }
+
+        }
+
+
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 245px;
+            height: 100vh;
+
+            padding: 25px 15px;
+
+            background: rgba(255,255,255,.90);
+
+            backdrop-filter: blur(20px);
+
+            border-right:
+                1px solid #dce6ef;
+
+            box-shadow:
+                5px 0 25px rgba(20,50,80,.06);
+
+            z-index: 100;
+
+            overflow-y: auto;
+
+            animation:
+                sidebarIn .7s ease;
+        }
+
+
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+
+
+        .sidebar::-webkit-scrollbar-thumb {
+
+            background: #cce7f3;
+
+            border-radius: 10px;
+        }
+
+
+        @keyframes sidebarIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateX(-30px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateX(0);
+
+            }
+
+        }
+
+
+        /* =========================================
+           LOGO
+        ========================================= */
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin:
+                0 12px 32px;
+
+            text-decoration: none;
+        }
+
+
+        .logo-icon {
+
+            width: 40px;
+            height: 40px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1769e0,
+                    #08a58b
+                );
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 20px;
+
+            box-shadow:
+                0 7px 18px
+                rgba(23,105,224,.18);
+        }
+
+
+        .logo-name {
+
+            font-size: 24px;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+
+            color: #1769e0;
+        }
+
+
+        .logo-name span {
+            color: #079a82;
+        }
+
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+
+        .nav-title {
+
+            color: #9aaabd;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+
+            text-transform: uppercase;
+
+            margin:
+                20px 12px 8px;
+        }
+
+
+        .nav-item {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding:
+                11px 13px;
+
+            margin: 4px 0;
+
+            border-radius: 12px;
+
+            color: #718096;
+
+            text-decoration: none;
+
+            font-size: 13.5px;
+
+            transition: .25s ease;
+        }
+
+
+        .nav-item:hover {
+
+            color: #1769e0;
+
+            background: #eef8fc;
+
+            transform:
+                translateX(4px);
+        }
+
+
+        .nav-item.active {
+
+            color: #1769e0;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #e8f5ff,
+                    #eefbf8
+                );
+
+            box-shadow:
+                0 7px 18px
+                rgba(23,105,224,.08);
+        }
+
+
+        .nav-icon {
+
+            width: 25px;
+
+            text-align: center;
+
+            font-size: 17px;
+        }
+
+
+        .logout {
+
+            color: #ef4444;
+
+            margin-top: 12px;
+        }
+
+
+        .logout:hover {
+
+            color: #dc2626;
+
+            background: #fff1f2;
+        }
+
+
+        /* =========================================
+           MAIN
+        ========================================= */
+
+        .main {
+
+            margin-left: 245px;
+
+            padding:
+                32px 38px 50px;
+
+            animation:
+                pageIn .7s ease;
+        }
+
+
+        @keyframes pageIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(15px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+
+        }
+
+
+        /* =========================================
+           TOP BAR
+        ========================================= */
+
+        .topbar {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .welcome h1 {
+
+            font-size: 29px;
+
+            color: #172554;
+
+            margin-bottom: 5px;
+
+            letter-spacing: -.6px;
+        }
+
+
+        .welcome h1 span {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #1769e0,
+                    #08a58b
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color:
+                transparent;
+        }
+
+
+        .welcome p {
+
+            color: #718096;
+
+            font-size: 13px;
+        }
+
+
+        .profile-btn {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding:
+                11px 17px;
+
+            text-decoration: none;
+
+            color: #1769d1;
+
+            background: white;
+
+            border:
+                1px solid #dce6ef;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 18px
+                rgba(20,50,80,.06);
+
+            transition: .25s ease;
+        }
+
+
+        .profile-btn:hover {
+
+            transform:
+                translateY(-3px);
+
+            border-color:
+                #9ed8e7;
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+
+            position: relative;
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            min-height: 190px;
+
+            padding:
+                30px 35px;
+
+            margin-bottom: 25px;
+
+            overflow: hidden;
+
+            border-radius: 24px;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #e8f5ff,
+                    #edf9fa 55%,
+                    #e5fbf5
+                );
+
+            border:
+                1px solid #d4ebf2;
+
+            box-shadow:
+                0 15px 40px
+                rgba(20,80,110,.08);
+        }
+
+
+        .hero::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 260px;
+            height: 260px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.45);
+
+            right: -80px;
+            top: -100px;
+
+            animation:
+                heroCircle 5s
+                ease-in-out infinite alternate;
+        }
+
+
+        @keyframes heroCircle {
+
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.25);
+            }
+
+        }
+
+
+        .hero-content {
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .hero h2 {
+
+            font-size: 24px;
+
+            margin-bottom: 8px;
+
+            color: #172554;
+        }
+
+
+        .hero p {
+
+            max-width: 620px;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+
+        .hero-btn {
+
+            display: inline-block;
+
+            margin-top: 17px;
+
+            padding:
+                11px 19px;
+
+            border-radius: 11px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1769e0,
+                    #08a58b
+                );
+
+            box-shadow:
+                0 10px 22px
+                rgba(23,105,224,.20);
+
+            transition: .25s ease;
+        }
+
+
+        .hero-btn:hover {
+
+            transform:
+                translateY(-3px);
+        }
+
+
+        .robot {
+
+            position: relative;
+
+            z-index: 3;
+
+            font-size: 78px;
+
+            margin-right: 30px;
+
+            animation:
+                robotFloat 3s
+                ease-in-out infinite;
+        }
+
+
+        @keyframes robotFloat {
+
+            0%,100% {
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-12px)
+                    rotate(3deg);
+            }
+
+        }
+
+
+        /* =========================================
+           SECTION TITLE
+        ========================================= */
+
+        .section-title {
+
+            font-size: 19px;
+
+            font-weight: 750;
+
+            color: #172554;
+        }
+
+
+        .section-subtitle {
+
+            color: #8b9aaa;
+
+            font-size: 12px;
+
+            margin-top: 4px;
+
+            margin-bottom: 14px;
+        }
+
+
+        /* =========================================
+           OVERVIEW CARDS
+        ========================================= */
+
+        .overview-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap: 15px;
+        }
+
+
+        .overview-card {
+
+            position: relative;
+
+            padding: 20px;
+
+            min-height: 150px;
+
+            text-decoration: none;
+
+            color: #172554;
+
+            background:
+                rgba(255,255,255,.92);
+
+            border:
+                1px solid #dfe8ef;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(20,50,80,.05);
+
+            transition: .3s ease;
+
+            overflow: hidden;
+        }
+
+
+        .overview-card:hover {
+
+            transform:
+                translateY(-6px);
+
+            border-color:
+                #b8dfea;
+
+            box-shadow:
+                0 16px 35px
+                rgba(20,80,110,.10);
+        }
+
+
+        .overview-icon {
+
+            font-size: 25px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .overview-name {
+
+            color: #8492a6;
+
+            font-size: 11px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .overview-value {
+
+            font-size: 25px;
+
+            font-weight: 800;
+        }
+
+
+        .overview-note {
+
+            color: #a1acb8;
+
+            font-size: 10px;
+
+            margin-top: 4px;
+        }
+
+
+        /* =========================================
+           CIRCULAR GRAPH SECTION
+        ========================================= */
+
+        .progress-section {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 15px;
+
+            margin-top: 18px;
+        }
+
+
+        .progress-card {
+
+            padding: 24px;
+
+            background:
+                rgba(255,255,255,.94);
+
+            border:
+                1px solid #dfe8ef;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(20,50,80,.05);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            transition: .3s ease;
+        }
+
+
+        .progress-card:hover {
+
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                0 15px 32px
+                rgba(20,70,100,.09);
+        }
+
+
+        /* CIRCLE */
+
+        .progress-circle {
+
+            --value: 0;
+
+            width: 135px;
+
+            height: 135px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background:
+                conic-gradient(
+                    #1769e0
+                    calc(var(--value) * 1%),
+                    #e8eef3
+                    0
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+
+            animation:
+                circleAppear 1.2s ease;
+        }
+
+
+        .progress-circle.teal {
+
+            background:
+                conic-gradient(
+                    #08a58b
+                    calc(var(--value) * 1%),
+                    #e8eef3
+                    0
+                );
+        }
+
+
+        .progress-circle::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 103px;
+
+            height: 103px;
+
+            border-radius: 50%;
+
+            background: white;
+        }
+
+
+        .circle-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            text-align: center;
+        }
+
+
+        .circle-number {
+
+            display: block;
+
+            font-size: 24px;
+
+            font-weight: 800;
+
+            color: #172554;
+        }
+
+
+        .circle-label {
+
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+
+            margin-top: 2px;
+        }
+
+
+        @keyframes circleAppear {
+
+            from {
+
+                transform:
+                    rotate(-90deg)
+                    scale(.7);
+
+                opacity: 0;
+            }
+
+            to {
+
+                transform:
+                    rotate(0)
+                    scale(1);
+
+                opacity: 1;
+            }
+
+        }
+
+
+        .progress-info h3 {
+
+            font-size: 16px;
+
+            margin-bottom: 6px;
+
+            color: #172554;
+        }
+
+
+        .progress-info p {
+
+            color: #8492a6;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+
+            max-width: 260px;
+        }
+
+
+        .progress-status {
+
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding:
+                5px 9px;
+
+            border-radius: 20px;
+
+            background: #eaf8f5;
+
+            color: #07866f;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           FOCUS GRID
+        ========================================= */
+
+        .dashboard-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1.3fr 1fr;
+
+            gap: 15px;
+
+            margin-top: 18px;
+        }
+
+
+        .panel {
+
+            padding: 21px;
+
+            background:
+                rgba(255,255,255,.94);
+
+            border:
+                1px solid #dfe8ef;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(20,50,80,.05);
+        }
+
+
+        .panel-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 15px;
+        }
+
+
+        .panel-header h3 {
+
+            font-size: 15px;
+
+            color: #172554;
+        }
+
+
+        .view-link {
+
+            color: #1769d1;
+
+            font-size: 11px;
+
+            text-decoration: none;
+        }
+
+
+        .focus-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 13px;
+
+            margin-bottom: 9px;
+
+            border-radius: 13px;
+
+            background: #f8fbfd;
+
+            border:
+                1px solid #e9eff3;
+
+            transition: .25s ease;
+        }
+
+
+        .focus-item:hover {
+
+            transform:
+                translateX(4px);
+
+            background: #eef9fc;
+        }
+
+
+        .focus-icon {
+
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: #e8f5ff;
+
+            font-size: 20px;
+        }
+
+
+        .focus-info h4 {
+
+            font-size: 13px;
+
+            color: #334155;
+
+            margin-bottom: 3px;
+        }
+
+
+        .focus-info p {
+
+            color: #94a3b8;
+
+            font-size: 10px;
+        }
+
+
+        /* =========================================
+           STUDENT HUB
+        ========================================= */
+
+        .hub {
+
+            margin-top: 25px;
+        }
+
+
+        .hub-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap: 14px;
+
+            margin-top: 14px;
+        }
+
+
+        .hub-card {
+
+            position: relative;
+
+            min-height: 165px;
+
+            padding: 18px;
+
+            border-radius: 17px;
+
+            text-decoration: none;
+
+            color: #172554;
+
+            background: white;
+
+            border:
+                1px solid #dfe8ef;
+
+            box-shadow:
+                0 7px 22px
+                rgba(20,50,80,.05);
+
+            overflow: hidden;
+
+            transition: .3s ease;
+        }
+
+
+        .hub-card:hover {
+
+            transform:
+                translateY(-7px);
+
+            border-color:
+                #b8dfea;
+
+            box-shadow:
+                0 16px 32px
+                rgba(20,70,100,.10);
+        }
+
+
+        .hub-icon {
+
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background: #eef8fc;
+
+            font-size: 23px;
+
+            margin-bottom: 14px;
+        }
+
+
+        .hub-card h3 {
+
+            font-size: 14px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .hub-card p {
+
+            color: #94a3b8;
+
+            font-size: 10.5px;
+
+            line-height: 1.5;
+        }
+
+
+        .hub-link {
+
+            display: block;
+
+            margin-top: 12px;
+
+            color: #1769d1;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           QUICK TOOLS
+        ========================================= */
+
+        .quick-tools {
+
+            margin-top: 25px;
+        }
+
+
+        .tools-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(6,1fr);
+
+            gap: 13px;
+
+            margin-top: 14px;
+        }
+
+
+        .tool {
+
+            padding: 17px;
+
+            min-height: 125px;
+
+            background:
+                rgba(255,255,255,.94);
+
+            border:
+                1px solid #dfe8ef;
+
+            border-radius: 16px;
+
+            text-decoration: none;
+
+            color: #172554;
+
+            transition: .3s ease;
+        }
+
+
+        .tool:hover {
+
+            transform:
+                translateY(-6px);
+
+            border-color:
+                #b8dfea;
+
+            box-shadow:
+                0 14px 28px
+                rgba(20,70,100,.09);
+        }
+
+
+        .tool-icon {
+
+            font-size: 25px;
+
+            margin-bottom: 11px;
+        }
+
+
+        .tool h3 {
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .tool p {
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            line-height: 1.4;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .footer {
+
+            text-align: center;
+
+            margin-top: 30px;
+
+            padding-bottom: 10px;
+
+            color: #9aaabd;
+
+            font-size: 10px;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media(max-width:1200px) {
+
+            .overview-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+
+            .hub-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+
+            .tools-grid {
+
+                grid-template-columns:
+                    repeat(3,1fr);
+            }
+
+        }
+
+
+        @media(max-width:950px) {
+
+            .dashboard-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .progress-section {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media(max-width:750px) {
+
+            .sidebar {
+
+                width: 72px;
+
+                padding:
+                    20px 9px;
+            }
+
+
+            .logo {
+
+                justify-content:
+                    center;
+
+                margin:
+                    0 0 25px;
+            }
+
+
+            .logo-name {
+
+                display: none;
+            }
+
+
+            .nav-title,
+            .nav-text {
+
+                display: none;
+            }
+
+
+            .nav-item {
+
+                justify-content:
+                    center;
+
+                padding:
+                    12px 8px;
+            }
+
+
+            .nav-icon {
+
+                font-size: 19px;
+            }
+
+
+            .main {
+
+                margin-left: 72px;
+
+                padding: 22px;
+            }
+
+
+            .tools-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+        }
+
+
+        @media(max-width:550px) {
+
+            .topbar {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+
+                gap: 12px;
+            }
+
+
+            .welcome h1 {
+
+                font-size: 23px;
+            }
+
+
+            .hero {
+
+                flex-direction:
+                    column;
+
+                text-align: center;
+
+                gap: 18px;
+            }
+
+
+            .robot {
+
+                margin: 0;
+            }
+
+
+            .overview-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .progress-card {
+
+                flex-direction:
+                    column;
+
+                text-align: center;
+            }
+
+
+            .progress-info p {
+
+                margin:
+                    0 auto;
+            }
+
+
+            .hub-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media(max-width:400px) {
+
+            .main {
+
+                padding:
+                    18px 14px;
+            }
+
+
+            .tools-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- BACKGROUND -->
+
+    <div class="bg-shape shape-one"></div>
+    <div class="bg-shape shape-two"></div>
+    <div class="bg-shape shape-three"></div>
+
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================= -->
+
+    <aside class="sidebar">
+
+
+        <a href="/dashboard" class="logo">
+
+            <div class="logo-icon">
+                🎓
+            </div>
+
+            <div class="logo-name">
+                Edu<span>Nest</span>
+            </div>
+
+        </a>
+
+
+
+        <div class="nav-title">
+            Main
+        </div>
+
+
+        <a href="/dashboard"
+           class="nav-item active">
+
+            <span class="nav-icon">
+                🏠
+            </span>
+
+            <span class="nav-text">
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <a href="/edubot"
+           class="nav-item">
+
+            <span class="nav-icon">
+                🤖
+            </span>
+
+            <span class="nav-text">
+                EduBot
+            </span>
+
+        </a>
+
+
+
+        <div class="nav-title">
+            Study
+        </div>
+
+
+        <a href="/notes"
+           class="nav-item">
+
+            <span class="nav-icon">
+                📝
+            </span>
+
+            <span class="nav-text">
+                Notes
+            </span>
+
+        </a>
+
+
+        <a href="/assignment"
+           class="nav-item">
+
+            <span class="nav-icon">
+                📚
+            </span>
+
+            <span class="nav-text">
+                Assignments
+            </span>
+
+        </a>
+
+
+        <a href="/timetable"
+           class="nav-item">
+
+            <span class="nav-icon">
+                🗓️
+            </span>
+
+            <span class="nav-text">
+                Timetable
+            </span>
+
+        </a>
+
+
+
+        <div class="nav-title">
+            Track
+        </div>
+
+
+        <a href="/attendance"
+           class="nav-item">
+
+            <span class="nav-icon">
+                📊
+            </span>
+
+            <span class="nav-text">
+                Attendance
+            </span>
+
+        </a>
+
+
+        <a href="/percentage"
+           class="nav-item">
+
+            <span class="nav-icon">
+                📈
+            </span>
+
+            <span class="nav-text">
+                Percentage
+            </span>
+
+        </a>
+        
+
+
+        <a href="/reminder"
+           class="nav-item">
+
+            <span class="nav-icon">
+                ⏰
+            </span>
+
+            <span class="nav-text">
+                Reminders
+            </span>
+
+        </a>
+
+
+
+        <div class="nav-title">
+            Smart Features
+        </div>
+
+
+        <a href="/daily-mission"
+           class="nav-item">
+
+            <span class="nav-icon">
+                🎯
+            </span>
+
+            <span class="nav-text">
+                Daily Mission
+            </span>
+
+        </a>
+          <a href="/study-rescue"
+           class="nav-item">
+
+            <span class="nav-icon">
+                🚨
+            </span>
+              <span class="nav-text">
+                Study-Rescue
+            </span>
+        </a>
+    
+    
+
+
+        <a href="/streak"
+           class="nav-item">
+
+            <span class="nav-icon">
+                🔥
+            </span>
+
+            <span class="nav-text">
+                Study Streak
+            </span>
+
+        </a>
+
+
+        <a href="/achievements"
+           class="nav-item">
+
+            <span class="nav-icon">
+                🏆
+            </span>
+
+            <span class="nav-text">
+                Achievements
+            </span>
+
+        </a>
+
+
+        <a href="/analytics"
+           class="nav-item">
+
+            <span class="nav-icon">
+                📊
+            </span>
+
+            <span class="nav-text">
+                Student Analytics
+            </span>
+
+        </a>
+
+
+
+        <div class="nav-title">
+            Account
+        </div>
+
+
+        <a href="/profile"
+           class="nav-item">
+
+            <span class="nav-icon">
+                👤
+            </span>
+
+            <span class="nav-text">
+                Profile
+            </span>
+
+        </a>
+
+
+        <a href="/logout"
+           class="nav-item logout">
+
+            <span class="nav-icon">
+                🚪
+            </span>
+
+            <span class="nav-text">
+                Logout
+            </span>
+
+        </a>
+
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN
+    ========================================= -->
+
+    <main class="main">
+
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+
+            <div class="welcome">
+
+                <h1>
+
+                    Welcome back,
+                    <span>{{ username }}</span>
+                    👋
+
+                </h1>
+
+
+                <p>
+                    Here's your academic overview for today.
+                </p>
+
+            </div>
+
+
+            <a href="/profile"
+               class="profile-btn">
+
+                👤 My Profile
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+             HERO
+        ========================================= -->
+
+        <section class="hero">
+
+
+            <div class="hero-content">
+
+                <h2>
+                    Your academic life, simplified. ✨
+                </h2>
+
+
+                <p>
+
+                    Manage your studies, track your progress,
+                    organize your tasks and stay on top of
+                    your academic journey — all from one place.
+
+                </p>
+
+
+                <a href="/edubot"
+                   class="hero-btn">
+
+                    Talk to EduBot →
+
+                </a>
+
+            </div>
+
+
+            <div class="robot">
+                🤖
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             QUICK OVERVIEW
+        ========================================= -->
+
+        <div class="section-title">
+            Quick Overview
+        </div>
+
+
+        <div class="section-subtitle">
+
+            Your most important academic information at a glance.
+
+        </div>
+
+
+
+        <div class="overview-grid">
+
+
+            <a href="/attendance"
+               class="overview-card">
+
+                <div class="overview-icon">
+                    📊
+                </div>
+
+                <div class="overview-name">
+                    Attendance
+                </div>
+
+                <div class="overview-value">
+                    {{ attendance_percentage }}%
+                </div>
+
+                <div class="overview-note">
+                    Current attendance
+                </div>
+
+            </a>
+
+
+
+            <a href="/assignment"
+               class="overview-card">
+
+                <div class="overview-icon">
+                    📚
+                </div>
+
+                <div class="overview-name">
+                    Assignments
+                </div>
+
+                <div class="overview-value">
+                    {{ pending_assignments }}
+                </div>
+
+                <div class="overview-note">
+                    Pending assignments
+                </div>
+
+            </a>
+
+
+
+            <a href="/reminder"
+               class="overview-card">
+
+                <div class="overview-icon">
+                    ⏰
+                </div>
+
+                <div class="overview-name">
+                    Reminders
+                </div>
+
+                <div class="overview-value">
+                    {{ upcoming_reminders }}
+                </div>
+
+                <div class="overview-note">
+                    Active reminders
+                </div>
+
+            </a>
+
+
+
+            <a href="/percentage"
+               class="overview-card">
+
+                <div class="overview-icon">
+                    📈
+                </div>
+
+                <div class="overview-name">
+                    Performance
+                </div>
+
+                <div class="overview-value">
+                    {{ overall_percentage }}%
+                </div>
+
+                <div class="overview-note">
+                    Overall percentage
+                </div>
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+             CIRCULAR PROGRESS
+        ========================================= -->
+
+        <div class="section-title"
+             style="margin-top:25px;">
+
+            📊 Academic Progress
+
+        </div>
+
+
+        <div class="section-subtitle">
+
+            Visual overview of your academic performance.
+
+        </div>
+
+
+
+        <div class="progress-section">
+
+
+            <!-- ATTENDANCE -->
+
+            <a href="/attendance"
+               style="text-decoration:none; color:inherit;">
+
+                <div class="progress-card">
+
+
+                    <div class="progress-circle"
+                         style="--value: {{ attendance_percentage|default(0) }};">
+
+                        <div class="circle-content">
+
+                            <span class="circle-number">
+                                {{ attendance_percentage }}%
+                            </span>
+
+                            <span class="circle-label">
+                                ATTENDANCE
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-info">
+
+                        <h3>
+                            Attendance
+                        </h3>
+
+                        <p>
+
+                            Keep track of your classes and
+                            maintain a healthy attendance level.
+
+                        </p>
+
+
+                        <span class="progress-status">
+                            {% if attendance_percentage|float >= 75 %}
+                                ✓ Good attendance
+                            {% else %}
+                                ⚠ Needs attention
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </a>
+            
+
+
+
+            <!-- PERFORMANCE -->
+
+            <a href="/percentage"
+               style="text-decoration:none; color:inherit;">
+
+                <div class="progress-card">
+
+
+                    <div class="progress-circle teal"
+                         style="--value: {{ overall_percentage|default(0) }};">
+
+                        <div class="circle-content">
+
+                            <span class="circle-number">
+                                {{ overall_percentage }}%
+                            </span>
+
+                            <span class="circle-label">
+                                PERFORMANCE
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-info">
+
+                        <h3>
+                            Academic Performance
+                        </h3>
+
+                        <p>
+
+                            Monitor your overall percentage
+                            and keep improving your academic results.
+
+                        </p>
+
+
+                        <span class="progress-status">
+                            {% if overall_percentage|float >= 75 %}
+                                ✓ Great progress
+                            {% else %}
+                                📚 Keep improving
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </a>
+
+
+        </div>
+<!-- =========================
+     ACADEMIC PROGRESS
+========================= -->
+
+<section class="progress-section">
+
+    <div class="section-title">
+        📊 Academic Progress
+    </div>
+
+    <div class="section-subtitle">
+        A quick look at your academic performance.
+    </div>
+
+    <div class="progress-grid">
+
+        <!-- ATTENDANCE -->
+
+        <div class="progress-card">
+
+            <div class="circle"
+                 style="--progress: {{ attendance_percentage|default(0) }}%;">
+
+                <div class="circle-inner">
+                    <strong>{{ attendance_percentage|default(0) }}%</strong>
+                    <span>Attendance</span>
+                </div>
+
+            </div>
+
+            <div class="progress-info">
+                <h3>Attendance</h3>
+                <p>Keep your attendance above 75%.</p>
+            </div>
+
+        </div>
+
+
+        <!-- PERFORMANCE -->
+
+        <div class="progress-card">
+
+            <div class="circle performance"
+                 style="--progress: {{ overall_percentage|default(0) }}%;">
+
+                <div class="circle-inner">
+                    <strong>{{ overall_percentage|default(0) }}%</strong>
+                    <span>Performance</span>
+                </div>
+
+            </div>
+
+            <div class="progress-info">
+                <h3>Overall Performance</h3>
+                <p>Your current academic percentage.</p>
+            </div>
+
+        </div>
+
+
+        <!-- ASSIGNMENTS -->
+
+        <div class="progress-card">
+
+            <div class="circle assignment-progress"
+                 style="--progress: 65%;">
+
+                <div class="circle-inner">
+                    <strong>65%</strong>
+                    <span>Completed</span>
+                </div>
+
+            </div>
+
+            <div class="progress-info">
+                <h3>Assignments</h3>
+                <p>Progress of completed assignments.</p>
+            </div>
+
+        </div>
+
+
+        <!-- DAILY PROGRESS -->
+
+        <div class="progress-card">
+
+            <div class="circle daily-progress"
+                 style="--progress: 70%;">
+
+                <div class="circle-inner">
+                    <strong>70%</strong>
+                    <span>Progress</span>
+                </div>
+
+            </div>
+
+            <div class="progress-info">
+                <h3>Daily Progress</h3>
+                <p>Your productivity for today.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- =========================================
+             FOCUS PANELS
+        ========================================= -->
+
+        <div class="dashboard-grid">
+
+
+            <!-- TODAY'S FOCUS -->
+
+            <div class="panel">
+
+
+                <div class="panel-header">
+
+                    <h3>
+                        🎯 Today's Focus
+                    </h3>
+
+
+                    <a href="/timetable"
+                       class="view-link">
+
+                        View timetable →
+
+                    </a>
+
+                </div>
+
+
+
+                <div class="focus-item">
+
+                    <div class="focus-icon">
+                        🗓️
+                    </div>
+
+
+                    <div class="focus-info">
+
+                        <h4>
+                            Check your timetable
+                        </h4>
+
+                        <p>
+                            Plan your classes and study time.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="focus-item">
+
+                    <div class="focus-icon">
+                        📚
+                    </div>
+
+
+                    <div class="focus-info">
+
+                        <h4>
+                            Review pending assignments
+                        </h4>
+
+                        <p>
+                            Stay ahead of academic deadlines.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="focus-item">
+
+                    <div class="focus-icon">
+                        📝
+                    </div>
+
+
+                    <div class="focus-info">
+
+                        <h4>
+                            Revise your notes
+                        </h4>
+
+                        <p>
+                            Keep your preparation on track.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="panel">
+
+
+                <div class="panel-header">
+
+                    <h3>
+                        ⚡ Quick Actions
+                    </h3>
+
+                </div>
+
+
+
+                <a href="/notes"
+                   style="text-decoration:none;">
+
+                    <div class="focus-item">
+
+                        <div class="focus-icon">
+                            📝
+                        </div>
+
+
+                        <div class="focus-info">
+
+                            <h4>
+                                Add a new note
+                            </h4>
+
+                            <p>
+                                Save important study information.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+
+                <a href="/daily-mission"
+                   style="text-decoration:none;">
+
+                    <div class="focus-item">
+
+                        <div class="focus-icon">
+                            🎯
+                        </div>
+
+
+                        <div class="focus-info">
+
+                            <h4>
+                                Complete Daily Mission
+                            </h4>
+
+                            <p>
+                                Build your academic consistency.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+
+                <a href="/edubot"
+                   style="text-decoration:none;">
+
+                    <div class="focus-item">
+
+                        <div class="focus-icon">
+                            🤖
+                        </div>
+
+
+                        <div class="focus-info">
+
+                            <h4>
+                                Ask EduBot
+                            </h4>
+
+                            <p>
+                                Get help with your student tasks.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+             STUDENT HUB
+        ========================================= -->
+
+        <section class="hub">
+
+
+            <div class="section-title">
+                ✨ Student Hub
+            </div>
+
+
+            <div class="section-subtitle">
+
+                Your smart academic features.
+
+            </div>
+
+
+
+            <div class="hub-grid">
+
+
+                <a href="/streak"
+                   class="hub-card">
+
+                    <div class="hub-icon">
+                        🔥
+                    </div>
+
+
+                    <h3>
+                        Study Streak
+                    </h3>
+
+
+                    <p>
+
+                        Keep studying every day and
+                        build consistency.
+
+                    </p>
+
+
+                    <span class="hub-link">
+
+                        {{ current_streak|default(0) }}
+                        day streak →
+
+                    </span>
+
+                </a>
+
+
+
+                <a href="/daily-mission"
+                   class="hub-card">
+
+                    <div class="hub-icon">
+                        🎯
+                    </div>
+
+
+                    <h3>
+                        Daily Mission
+                    </h3>
+
+
+                    <p>
+
+                        Complete your daily academic
+                        goals and stay productive.
+
+                    </p>
+
+
+                    <span class="hub-link">
+                        Open mission →
+                    </span>
+
+                </a>
+
+
+
+                <a href="/achievements"
+                   class="hub-card">
+
+                    <div class="hub-icon">
+                        🏆
+                    </div>
+
+
+                    <h3>
+                        Achievements
+                    </h3>
+
+
+                    <p>
+
+                        Earn badges by completing
+                        academic goals.
+
+                    </p>
+
+
+                    <span class="hub-link">
+                        View achievements →
+                    </span>
+
+                </a>
+
+
+
+                <a href="/analytics"
+                   class="hub-card">
+
+                    <div class="hub-icon">
+                        📊
+                    </div>
+
+
+                    <h3>
+                        Student Analytics
+                    </h3>
+
+
+                    <p>
+
+                        Understand your attendance,
+                        performance and productivity.
+
+                    </p>
+
+
+                    <span class="hub-link">
+                        View analytics →
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             STUDENT TOOLS
+        ========================================= -->
+
+        <section class="quick-tools">
+
+
+            <div class="section-title">
+                📚 Student Tools
+            </div>
+
+
+            <div class="section-subtitle">
+
+                Everything you need to manage your academic life.
+
+            </div>
+
+
+
+            <div class="tools-grid">
+
+
+                <a href="/notes"
+                   class="tool">
+
+                    <div class="tool-icon">
+                        📝
+                    </div>
+
+                    <h3>
+                        Notes
+                    </h3>
+
+                    <p>
+                        Create and manage study notes.
+                    </p>
+
+                </a>
+
+
+
+                <a href="/assignment"
+                   class="tool">
+
+                    <div class="tool-icon">
+                        📚
+                    </div>
+
+                    <h3>
+                        Assignments
+                    </h3>
+
+                    <p>
+                        Track academic work and deadlines.
+                    </p>
+
+                </a>
+
+
+
+                <a href="/timetable"
+                   class="tool">
+
+                    <div class="tool-icon">
+                        🗓️
+                    </div>
+
+                    <h3>
+                        Timetable
+                    </h3>
+
+                    <p>
+                        Organize your class schedule.
+                    </p>
+
+                </a>
+
+
+
+                <a href="/attendance"
+                   class="tool">
+
+                    <div class="tool-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        Attendance
+                    </h3>
+
+                    <p>
+                        Monitor your attendance.
+                    </p>
+
+                </a>
+
+
+
+                <a href="/percentage"
+                   class="tool">
+
+                    <div class="tool-icon">
+                        📈
+                    </div>
+
+                    <h3>
+                        Percentage
+                    </h3>
+
+                    <p>
+                        Track academic performance.
+                    </p>
+
+                </a>
+
+
+
+                <a href="/reminder"
+                   class="tool">
+
+                    <div class="tool-icon">
+                        ⏰
+                    </div>
+
+                    <h3>
+                        Reminders
+                    </h3>
+
+                    <p>
+                        Never forget an important task.
+                    </p>
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            EduNest · Your All-in-One Student Companion ✨
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>
+

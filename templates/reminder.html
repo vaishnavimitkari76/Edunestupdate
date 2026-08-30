@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduNest | Smart Reminders</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='reminder.css') }}">
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🔔
+            </div>
+
+            <div>
+                <h1>Smart Reminders</h1>
+                <p>Never miss an important academic task</p>
+            </div>
+
+        </div>
+
+        <div class="header-actions">
+
+            <button onclick="testAlarm()" class="test-alarm">
+                🔊 Test Alarm
+            </button>
+
+            <a href="/dashboard" class="dashboard-btn">
+                ← Dashboard
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-icon">
+                ⏰
+            </div>
+
+            <div>
+
+                <h2>Stay on top of your schedule</h2>
+
+                <p>
+                    Create reminders for exams, assignments,
+                    projects, study goals and important events.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="hero-status">
+
+            <span class="status-dot"></span>
+
+            Reminder System Active
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ADD REMINDER ================= -->
+
+    <section class="create-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Create New Reminder</h2>
+
+                <p>Set a date, time and priority for your reminder.</p>
+
+            </div>
+
+            <span class="plus-icon">+</span>
+
+        </div>
+
+
+        <form action="/add_reminder"
+              method="POST"
+              class="reminder-form">
+
+
+            <div class="input-group">
+
+                <label>Category</label>
+
+                <select name="category" required>
+
+                    <option value="">
+                        Select category
+                    </option>
+
+                    <option>📚 Assignment</option>
+
+                    <option>📝 Exam</option>
+
+                    <option>🎯 Daily Task</option>
+
+                    <option>🎉 College Event</option>
+
+                    <option>💻 Project</option>
+
+                    <option>📖 Study Goal</option>
+
+                    <option>🏠 Personal</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Reminder Title</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="e.g. Complete DBMS assignment"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Date</label>
+
+                <input
+                    type="date"
+                    name="reminder_date"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Time</label>
+
+                <input
+                    type="time"
+                    name="reminder_time"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Priority</label>
+
+                <select name="priority" required>
+
+                    <option value="">
+                        Select priority
+                    </option>
+
+                    <option value="High">
+                        🔴 High
+                    </option>
+
+                    <option value="Medium">
+                        🟡 Medium
+                    </option>
+
+                    <option value="Low">
+                        🟢 Low
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="add-btn">
+
+                <span>＋</span>
+
+                Add Reminder
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ================= REMINDERS ================= -->
+
+    <div class="list-heading">
+
+        <div>
+
+            <h2>My Reminders</h2>
+
+            <p>Your upcoming academic tasks</p>
+
+        </div>
+
+        <div class="reminder-count">
+
+            {{ reminders|length }} Reminders
+
+        </div>
+
+    </div>
+
+
+    <section class="reminder-grid">
+
+
+        {% if reminders %}
+
+
+            {% for reminder in reminders %}
+
+
+            <article
+                class="reminder-card"
+                data-date="{{ reminder[4] }}"
+                data-time="{{ reminder[5] }}"
+                data-title="{{ reminder[3] }}"
+                data-status="{{ reminder[7] }}">
+
+
+                <!-- CARD TOP -->
+
+                <div class="card-top">
+
+                    <div class="category">
+
+                        {{ reminder[2] }}
+
+                    </div>
+
+
+                    {% if reminder[6] == "High" %}
+
+                        <span class="priority high">
+                            High
+                        </span>
+
+                    {% elif reminder[6] == "Medium" %}
+
+                        <span class="priority medium">
+                            Medium
+                        </span>
+
+                    {% else %}
+
+                        <span class="priority low">
+                            Low
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- TITLE -->
+
+                <h3>
+
+                    {{ reminder[3] }}
+
+                </h3>
+
+
+                <!-- DATE TIME -->
+
+                <div class="reminder-info">
+
+                    <div class="info-box">
+
+                        <span class="info-icon">
+                            📅
+                        </span>
+
+                        <div>
+
+                            <small>Date</small>
+
+                            <strong>
+                                {{ reminder[4] }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <span class="info-icon">
+                            ⏰
+                        </span>
+
+                        <div>
+
+                            <small>Time</small>
+
+                            <strong>
+                                {{ reminder[5] }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div class="status-row">
+
+                    {% if reminder[7] == "Completed" %}
+
+                        <span class="completed-status">
+                            ● Completed
+                        </span>
+
+                    {% else %}
+
+                        <span class="pending-status">
+                            ● Pending
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="card-actions">
+
+                    {% if reminder[7] != "Completed" %}
+
+                    <a
+                        href="/complete_reminder/{{ reminder[0] }}"
+                        class="complete-btn">
+
+                        ✓ Complete
+
+                    </a>
+
+                    {% endif %}
+
+
+                    <a
+                        href="/delete_reminder/{{ reminder[0] }}"
+                        class="delete-btn">
+
+                        🗑 Delete
+
+                    </a>
+
+                </div>
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🔔
+                </div>
+
+                <h3>No reminders yet</h3>
+
+                <p>
+                    Create your first reminder and stay organized.
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+</div>
+
+
+<!-- ================= ALARM AUDIO ================= -->
+
+<audio
+    id="alarmSound"
+    preload="auto">
+
+    <source
+        src="{{ url_for('static', filename='audio/alarm.wav') }}"
+        type="audio/wav">
+
+</audio>
+
+
+<!-- ================= ALARM POPUP ================= -->
+
+<script>
+
+if ("Notification" in window) {
+
+    Notification.requestPermission();
+
+}
+
+
+function testAlarm() {
+
+    const audio =
+        document.getElementById("alarmSound");
+
+    audio.currentTime = 0;
+
+    audio.play().catch(function(error) {
+
+        console.log("Audio could not play:", error);
+
+    });
+
+}
+
+
+function playReminder(title) {
+
+    const audio =
+        document.getElementById("alarmSound");
+
+
+    audio.currentTime = 0;
+
+    audio.play().catch(function(error) {
+
+        console.log("Alarm audio error:", error);
+
+    });
+
+
+    const popup =
+        document.createElement("div");
+
+
+    popup.className =
+        "alarm-overlay";
+
+
+    popup.innerHTML = `
+
+        <div class="alarm-popup">
+
+            <div class="alarm-circle">
+
+                🔔
+
+            </div>
+
+
+            <span class="alarm-label">
+
+                REMINDER ALERT
+
+            </span>
+
+
+            <h2>
+
+                Time for your task!
+
+            </h2>
+
+
+            <p>
+
+                ${title}
+
+            </p>
+
+
+            <div class="alarm-time">
+
+                ⏰ Due Now
+
+            </div>
+
+
+            <button
+                onclick="stopReminder(this)"
+                class="stop-alarm">
+
+                🔕 Stop Alarm
+
+            </button>
+
+        </div>
+
+    `;
+
+
+    document.body.appendChild(popup);
+
+
+    if ("Notification" in window &&
+        Notification.permission === "granted") {
+
+        new Notification("EduNest Reminder", {
+
+            body: title
+
+        });
+
+    }
+
+
+    setTimeout(function() {
+
+        if (popup.parentElement) {
+
+            stopReminder(
+                popup.querySelector(".stop-alarm")
+            );
+
+        }
+
+    }, 10000);
+
+}
+
+
+function stopReminder(button) {
+
+    const audio =
+        document.getElementById("alarmSound");
+
+
+    audio.pause();
+
+    audio.currentTime = 0;
+
+
+    const overlay =
+        button.closest(".alarm-overlay");
+
+
+    if (overlay) {
+
+        overlay.remove();
+
+    }
+
+}
+
+
+function checkReminders() {
+
+    const now =
+        new Date();
+
+
+    const currentDate =
+
+        now.getFullYear() +
+        "-" +
+        String(now.getMonth() + 1)
+            .padStart(2, "0") +
+        "-" +
+        String(now.getDate())
+            .padStart(2, "0");
+
+
+    const currentTime =
+
+        String(now.getHours())
+            .padStart(2, "0") +
+        ":" +
+        String(now.getMinutes())
+            .padStart(2, "0");
+
+
+    document
+        .querySelectorAll(".reminder-card")
+        .forEach(function(card) {
+
+
+            const reminderDate =
+                card.dataset.date;
+
+
+            const reminderTime =
+                card.dataset.time.substring(0, 5);
+
+
+            const title =
+                card.dataset.title;
+
+
+            const status =
+                card.dataset.status;
+
+
+            if (
+
+                currentDate === reminderDate &&
+
+                currentTime === reminderTime &&
+
+                status === "Pending" &&
+
+                !card.dataset.triggered
+
+            ) {
+
+                card.dataset.triggered =
+                    "true";
+
+
+                playReminder(title);
+
+            }
+
+        });
+
+}
+
+
+setInterval(
+    checkReminders,
+    1000
+);
+
+</script>
+
+<script>
+/* =========================================================
+   EDUNEST SMART REMINDER ALARM
+   ========================================================= */
+
+let alarmAudioContext = null;
+let alarmUnlocked = false;
+
+
+/* -----------------------------------------
+   CREATE BEEP USING BROWSER AUDIO
+----------------------------------------- */
+
+function playAlarmSound() {
+
+    try {
+
+        if (!alarmAudioContext) {
+
+            alarmAudioContext =
+                new (window.AudioContext ||
+                window.webkitAudioContext)();
+
+        }
+
+        if (alarmAudioContext.state === "suspended") {
+
+            alarmAudioContext.resume();
+        }
+
+        const oscillator =
+            alarmAudioContext.createOscillator();
+
+        const gain =
+            alarmAudioContext.createGain();
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.setValueAtTime(
+            880,
+            alarmAudioContext.currentTime
+        );
+
+        oscillator.frequency.setValueAtTime(
+            660,
+            alarmAudioContext.currentTime + 0.25
+        );
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            alarmAudioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.3,
+            alarmAudioContext.currentTime + 0.03
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            alarmAudioContext.currentTime + 0.5
+        );
+
+        oscillator.connect(gain);
+
+        gain.connect(
+            alarmAudioContext.destination
+        );
+
+        oscillator.start();
+
+        oscillator.stop(
+            alarmAudioContext.currentTime + 0.5
+        );
+
+    } catch (error) {
+
+        console.log(
+            "Alarm sound error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* -----------------------------------------
+   TEST ALARM BUTTON
+----------------------------------------- */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        const buttons =
+            document.querySelectorAll("button");
+
+        buttons.forEach(function(button) {
+
+            if (
+                button.innerText
+                    .toLowerCase()
+                    .includes("test alarm")
+            ) {
+
+                button.addEventListener(
+                    "click",
+                    function() {
+
+                        try {
+
+                            alarmAudioContext =
+                                new (
+                                    window.AudioContext ||
+                                    window.webkitAudioContext
+                                )();
+
+                            alarmAudioContext.resume();
+
+                            alarmUnlocked = true;
+
+                            playAlarmSound();
+
+                            alert(
+                                "🔔 Alarm test successful!"
+                            );
+
+                        } catch (error) {
+
+                            alert(
+                                "Please allow sound in your browser."
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+
+        });
+
+    }
+);
+
+
+/* -----------------------------------------
+   BROWSER NOTIFICATION
+----------------------------------------- */
+
+async function enableNotifications() {
+
+    if (
+        "Notification" in window &&
+        Notification.permission !== "granted"
+    ) {
+
+        try {
+
+            await Notification.requestPermission();
+
+        } catch (error) {
+
+            console.log(
+                "Notification permission error:",
+                error
+            );
+
+        }
+
+    }
+
+}
+
+
+/* -----------------------------------------
+   SHOW REMINDER NOTIFICATION
+----------------------------------------- */
+
+function showReminderNotification(title) {
+
+    if (
+        "Notification" in window &&
+        Notification.permission === "granted"
+    ) {
+
+        new Notification(
+            "🔔 EduNest Reminder",
+            {
+                body:
+                    "It's time for: " +
+                    title
+            }
+        );
+
+    }
+
+}
+
+
+/* -----------------------------------------
+   STORE TRIGGERED ALARMS
+----------------------------------------- */
+
+const triggeredReminders =
+    new Set();
+
+
+/* -----------------------------------------
+   CHECK REMINDERS EVERY SECOND
+----------------------------------------- */
+
+function checkReminders() {
+
+    const now = new Date();
+
+    const currentDate =
+        now.getFullYear() +
+        "-" +
+        String(now.getMonth() + 1).padStart(2, "0") +
+        "-" +
+        String(now.getDate()).padStart(2, "0");
+
+    const currentTime =
+        String(now.getHours()).padStart(2, "0") +
+        ":" +
+        String(now.getMinutes()).padStart(2, "0");
+
+
+    {% for reminder in reminders %}
+
+        {% if reminder[7] != 1 %}
+
+            {
+
+                const reminderId =
+                    "{{ reminder[0] }}";
+
+                const reminderDate =
+                    "{{ reminder[4] }}";
+
+                const reminderTime =
+                    "{{ reminder[5] or '' }}";
+
+
+                if (
+
+                    reminderDate === currentDate &&
+
+                    reminderTime &&
+                    reminderTime.substring(0,5)
+                        === currentTime &&
+
+                    !triggeredReminders.has(
+                        reminderId
+                    )
+
+                ) {
+
+                    triggeredReminders.add(
+                        reminderId
+                    );
+
+
+                    /* PLAY SOUND */
+
+                    if (alarmUnlocked) {
+
+                        playAlarmSound();
+
+                        setTimeout(
+                            playAlarmSound,
+                            700
+                        );
+
+                        setTimeout(
+                            playAlarmSound,
+                            1400
+                        );
+
+                    }
+
+
+                    /* NOTIFICATION */
+
+                    showReminderNotification(
+                        "{{ reminder[3] | e }}"
+                    );
+
+
+                    /* VISUAL ALERT */
+
+                    alert(
+                        "🔔 Reminder!\n\n" +
+                        "{{ reminder[3] | e }}"
+                    );
+
+                }
+
+            }
+
+        {% endif %}
+
+    {% endfor %}
+
+}
+
+
+/* -----------------------------------------
+   ENABLE NOTIFICATIONS AFTER PAGE LOAD
+----------------------------------------- */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        enableNotifications();
+
+        checkReminders();
+
+        setInterval(
+            checkReminders,
+            1000
+        );
+
+    }
+);
+
+</script>
+<style>
+
+/* =========================================
+   EDUNEST ALARM POPUP
+========================================= */
+
+.alarm-popup {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    width: 360px;
+    background: white;
+    border: 1px solid #dce6ef;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow:
+        0 20px 55px rgba(20,50,80,.20);
+    z-index: 99999;
+    display: none;
+    animation: alarmIn .55s cubic-bezier(.2,.8,.2,1);
+}
+
+.alarm-popup.show {
+    display: block;
+}
+
+.alarm-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.alarm-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef7ff;
+    font-size: 27px;
+    animation: alarmShake .7s infinite;
+}
+
+.alarm-text {
+    flex: 1;
+}
+
+.alarm-text small {
+    display: block;
+    color: #1769e0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.alarm-text h3 {
+    color: #172554;
+    font-size: 17px;
+    margin: 0;
+}
+
+.alarm-message {
+    margin-top: 13px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.alarm-close {
+    margin-top: 15px;
+    width: 100%;
+    border: none;
+    background:
+        linear-gradient(
+            135deg,
+            #1769e0,
+            #08a58b
+        );
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.alarm-close:hover {
+    transform: translateY(-1px);
+}
+
+@keyframes alarmIn {
+
+    0% {
+        opacity: 0;
+        transform: translateX(100px) scale(.9);
+    }
+
+    60% {
+        transform: translateX(-8px) scale(1.02);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes alarmShake {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    20% {
+        transform: rotate(-12deg);
+    }
+
+    40% {
+        transform: rotate(12deg);
+    }
+
+    60% {
+        transform: rotate(-8deg);
+    }
+
+    80% {
+        transform: rotate(8deg);
+    }
+}
+
+@media(max-width:600px) {
+
+    .alarm-popup {
+        left: 15px;
+        right: 15px;
+        top: 15px;
+        width: auto;
+    }
+
+}
+
+</style>
+
+
+<!-- =========================================
+     ALARM POPUP
+========================================= -->
+
+<div
+    id="alarmPopup"
+    class="alarm-popup">
+
+    <div class="alarm-top">
+
+        <div class="alarm-icon">
+            🔔
+        </div>
+
+        <div class="alarm-text">
+
+            <small>
+                EDUNEST REMINDER
+            </small>
+
+            <h3 id="alarmTitle">
+                Reminder
+            </h3>
+
+        </div>
+
+    </div>
+
+    <div
+        id="alarmMessage"
+        class="alarm-message">
+
+        Your reminder time is now.
+
+    </div>
+
+    <button
+        type="button"
+        class="alarm-close"
+        onclick="closeAlarm()">
+
+        ✓ Got it
+
+    </button>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   ALARM AUDIO
+========================================= */
+
+let alarmContext = null;
+let alarmEnabled = false;
+
+function enableAlarmAudio() {
+
+    try {
+
+        alarmContext =
+            new (
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
+
+        alarmContext.resume();
+
+        alarmEnabled = true;
+
+    } catch (error) {
+
+        console.log(
+            "Audio not available:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   PLAY ALARM
+========================================= */
+
+function playAlarm() {
+
+    if (!alarmEnabled) {
+        return;
+    }
+
+    try {
+
+        const oscillator =
+            alarmContext.createOscillator();
+
+        const gain =
+            alarmContext.createGain();
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.setValueAtTime(
+            880,
+            alarmContext.currentTime
+        );
+
+        oscillator.frequency.setValueAtTime(
+            660,
+            alarmContext.currentTime + .22
+        );
+
+        oscillator.frequency.setValueAtTime(
+            880,
+            alarmContext.currentTime + .44
+        );
+
+        gain.gain.setValueAtTime(
+            .001,
+            alarmContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            .35,
+            alarmContext.currentTime + .03
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            .001,
+            alarmContext.currentTime + .65
+        );
+
+        oscillator.connect(gain);
+
+        gain.connect(
+            alarmContext.destination
+        );
+
+        oscillator.start();
+
+        oscillator.stop(
+            alarmContext.currentTime + .65
+        );
+
+    } catch (error) {
+
+        console.log(
+            "Alarm error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   SHOW ANIMATED POPUP
+========================================= */
+
+function showAlarm(title) {
+
+    const popup = document.getElementById("alarmPopup");
+    const titleBox = document.getElementById("alarmTitle");
+    const messageBox = document.getElementById("alarmMessage");
+
+    titleBox.textContent = title;
+
+    messageBox.textContent =
+        "🔔 It's time for your reminder.";
+
+    popup.classList.add("show");
+
+
+    /* Make sure browser audio is awake */
+    if (alarmContext) {
+
+        if (alarmContext.state === "suspended") {
+            alarmContext.resume();
+        }
+
+        playAlarm();
+
+        setTimeout(function () {
+            playAlarm();
+        }, 800);
+
+        setTimeout(function () {
+            playAlarm();
+        }, 1600);
+
+    }
+}
+/* =========================================
+   CLOSE POPUP
+========================================= */
+
+function closeAlarm() {
+
+    document
+        .getElementById("alarmPopup")
+        .classList.remove("show");
+
+}
+
+
+/* =========================================
+   ENABLE AUDIO AFTER USER CLICK
+========================================= */
+
+document.addEventListener(
+    "click",
+    function() {
+
+        if (!alarmEnabled) {
+            enableAlarmAudio();
+        }
+
+    },
+    {
+        once: true
+    }
+);
+
+
+/* =========================================
+   PREVENT DUPLICATE ALARMS
+========================================= */
+
+const triggeredReminders =
+    new Set();
+
+
+/* =========================================
+   CHECK REMINDERS
+========================================= */
+
+function checkReminders() {
+
+    const now =
+        new Date();
+
+
+    const currentDate =
+        now.getFullYear() +
+        "-" +
+        String(
+            now.getMonth() + 1
+        ).padStart(2, "0") +
+        "-" +
+        String(
+            now.getDate()
+        ).padStart(2, "0");
+
+
+    const currentTime =
+        String(
+            now.getHours()
+        ).padStart(2, "0") +
+        ":" +
+        String(
+            now.getMinutes()
+        ).padStart(2, "0");
+
+
+    {% for reminder in reminders %}
+
+        {% if reminder[7] != 1 %}
+
+            {
+
+                const reminderId =
+                    "{{ reminder[0] }}";
+
+                const reminderDate =
+                    "{{ reminder[4] }}";
+
+                const reminderTime =
+                    "{{ reminder[5] or '' }}";
+
+
+                if (
+                    reminderDate === currentDate &&
+                    reminderTime.substring(0, 5)
+                        === currentTime &&
+                    !triggeredReminders.has(
+                        reminderId
+                    )
+                ) {
+
+                    triggeredReminders.add(
+                        reminderId
+                    );
+
+
+                    showAlarm(
+                        "{{ reminder[3] | e }}"
+                    );
+
+                }
+
+            }
+
+        {% endif %}
+
+    {% endfor %}
+
+}
+
+
+/* =========================================
+   START CHECKER
+========================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        checkReminders();
+
+        setInterval(
+            checkReminders,
+            1000
+        );
+
+    }
+);
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,1066 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduNest | Register</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+
+            background: #f4f8fb;
+            color: #172554;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 30px;
+        }
+
+
+        /* =========================
+           MAIN REGISTER CONTAINER
+        ========================= */
+
+        .register-container {
+
+            width: 100%;
+            max-width: 1050px;
+            min-height: 650px;
+
+            background: white;
+
+            border-radius: 24px;
+
+            display: grid;
+            grid-template-columns: 42% 58%;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 60px rgba(20, 50, 80, 0.12);
+
+        }
+
+
+        /* =========================
+           LEFT BRAND AREA
+        ========================= */
+
+        .brand-section {
+
+            background: linear-gradient(
+                145deg,
+                #1769e0,
+                #078fa8
+            );
+
+            color: white;
+
+            padding: 55px 50px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            position: relative;
+            overflow: hidden;
+
+        }
+
+
+        /* Decorative circle 1 */
+
+        .brand-section::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+            height: 300px;
+
+            border: 1px solid rgba(255,255,255,0.18);
+
+            border-radius: 50%;
+
+            top: -150px;
+            right: -120px;
+
+        }
+
+
+        /* Decorative circle 2 */
+
+        .brand-section::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 220px;
+            height: 220px;
+
+            border: 1px solid rgba(255,255,255,0.15);
+
+            border-radius: 50%;
+
+            bottom: -120px;
+            left: -100px;
+
+        }
+
+
+        /* =========================
+           LOGO
+        ========================= */
+
+        .logo {
+
+            display: flex;
+            align-items: center;
+
+            gap: 14px;
+
+            margin-bottom: 55px;
+
+            position: relative;
+            z-index: 2;
+
+        }
+
+
+        .logo-icon {
+
+            width: 55px;
+            height: 55px;
+
+            border-radius: 15px;
+
+            background: rgba(255,255,255,0.18);
+
+            border: 1px solid rgba(255,255,255,0.3);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 27px;
+
+        }
+
+
+        .logo-name {
+
+            font-size: 30px;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+
+        }
+
+
+        .logo-name span {
+
+            color: #7df3d0;
+
+        }
+
+
+        .tagline {
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            margin-top: 3px;
+
+            opacity: 0.85;
+
+        }
+
+
+        /* =========================
+           BRAND CONTENT
+        ========================= */
+
+        .brand-content {
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .brand-content h1 {
+
+            font-size: 42px;
+
+            line-height: 1.1;
+
+            letter-spacing: -1.5px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .brand-content h1 span {
+
+            color: #7df3d0;
+
+        }
+
+
+        .brand-content p {
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            color: rgba(255,255,255,0.86);
+
+            max-width: 420px;
+
+        }
+
+
+        /* =========================
+           BRAND FOOTER
+        ========================= */
+
+        .brand-footer {
+
+            position: absolute;
+
+            bottom: 28px;
+            left: 50px;
+
+            font-size: 11px;
+
+            color: rgba(255,255,255,0.7);
+
+            z-index: 2;
+
+        }
+
+
+        /* =========================
+           RIGHT REGISTER AREA
+        ========================= */
+
+        .register-section {
+
+            padding: 50px 70px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+
+        .register-card {
+
+            width: 100%;
+
+            max-width: 420px;
+
+        }
+
+
+        /* =========================
+           MOBILE LOGO
+        ========================= */
+
+        .small-logo {
+
+            display: none;
+
+        }
+
+
+        /* =========================
+           WELCOME ICON
+        ========================= */
+
+        .welcome-icon {
+
+            width: 46px;
+            height: 46px;
+
+            border-radius: 13px;
+
+            background: #e9f5ff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        /* =========================
+           HEADING
+        ========================= */
+
+        .register-card h2 {
+
+            font-size: 34px;
+
+            letter-spacing: -1px;
+
+            margin-bottom: 8px;
+
+            color: #172554;
+
+        }
+
+
+        .subtitle {
+
+            color: #718096;
+
+            font-size: 14px;
+
+            margin-bottom: 27px;
+
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #334155;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .input-box {
+
+            height: 50px;
+
+            display: flex;
+
+            align-items: center;
+
+            background: #f7fafc;
+
+            border: 1px solid #dce6ef;
+
+            border-radius: 12px;
+
+            padding: 0 14px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .input-box:focus-within {
+
+            background: white;
+
+            border-color: #1787d4;
+
+            box-shadow:
+                0 0 0 4px rgba(23,135,212,0.10);
+
+        }
+
+
+        .input-icon {
+
+            width: 30px;
+
+            font-size: 17px;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .input-box input {
+
+            width: 100%;
+            height: 100%;
+
+            border: none;
+            outline: none;
+
+            background: transparent;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            color: #172554;
+
+        }
+
+
+        .input-box input::placeholder {
+
+            color: #9aaabd;
+
+        }
+
+
+        /* =========================
+           REGISTER BUTTON
+        ========================= */
+
+        .register-button {
+
+            width: 100%;
+
+            height: 54px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            background: linear-gradient(
+                90deg,
+                #1769e0,
+                #08a58b
+            );
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            font-family: inherit;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 14px;
+
+            margin-top: 8px;
+
+            box-shadow:
+                0 10px 25px rgba(23,105,224,0.18);
+
+            transition: 0.2s;
+
+        }
+
+
+        .register-button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 14px 30px rgba(23,105,224,0.24);
+
+        }
+
+
+        .arrow {
+
+            font-size: 19px;
+
+        }
+
+
+        /* =========================
+           LOGIN LINK
+        ========================= */
+
+        .login-text {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            font-size: 13px;
+
+            color: #718096;
+
+        }
+
+
+        .login-text a {
+
+            color: #1769d1;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+        }
+
+
+        .login-text a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =========================
+           SECURITY
+        ========================= */
+
+        .security {
+
+            margin-top: 20px;
+
+            padding-top: 16px;
+
+            border-top: 1px solid #e8edf2;
+
+            text-align: center;
+
+            color: #8793a1;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =========================
+           ERROR MESSAGE
+        ========================= */
+
+        .error-message {
+
+            background: #fff4f4;
+
+            border: 1px solid #ffd5d5;
+
+            color: #c53030;
+
+            padding: 10px 12px;
+
+            border-radius: 9px;
+
+            font-size: 12px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            body {
+
+                padding: 15px;
+
+            }
+
+
+            .register-container {
+
+                grid-template-columns: 1fr;
+
+                max-width: 500px;
+
+            }
+
+
+            .brand-section {
+
+                display: none;
+
+            }
+
+
+            .register-section {
+
+                padding: 45px 35px;
+
+            }
+
+
+            .small-logo {
+
+                display: flex;
+
+                justify-content: center;
+
+                align-items: center;
+
+                gap: 10px;
+
+                margin-bottom: 35px;
+
+            }
+
+
+            .small-logo-icon {
+
+                width: 42px;
+                height: 42px;
+
+                border-radius: 11px;
+
+                background: #e8f5ff;
+
+                display: flex;
+
+                align-items: center;
+                justify-content: center;
+
+                font-size: 21px;
+
+            }
+
+
+            .small-logo-name {
+
+                font-size: 26px;
+
+                font-weight: 800;
+
+                color: #1769e0;
+
+            }
+
+
+            .small-logo-name span {
+
+                color: #079a82;
+
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            body {
+
+                padding: 0;
+
+                background: white;
+
+            }
+
+
+            .register-container {
+
+                min-height: 100vh;
+
+                border-radius: 0;
+
+                box-shadow: none;
+
+            }
+
+
+            .register-section {
+
+                padding: 30px 22px;
+
+            }
+
+
+            .register-card h2 {
+
+                font-size: 30px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="register-container">
+
+
+    <!-- =========================
+         LEFT BRAND
+    ========================= -->
+
+    <section class="brand-section">
+
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🎓
+            </div>
+
+
+            <div>
+
+                <div class="logo-name">
+                    Edu<span>Nest</span>
+                </div>
+
+
+                <div class="tagline">
+                    YOUR STUDENT COMPANION
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="brand-content">
+
+            <h1>
+
+                Start your journey,
+                <span>with EduNest.</span>
+
+            </h1>
+
+
+            <p>
+
+                Create your EduNest account and bring
+                your studies, tasks, notes, attendance
+                and academic goals together in one place.
+
+            </p>
+
+        </div>
+
+
+        <div class="brand-footer">
+
+            © 2026 EduNest • Your Student Companion
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         REGISTER AREA
+    ========================= -->
+
+    <section class="register-section">
+
+
+        <div class="register-card">
+
+
+            <!-- MOBILE LOGO -->
+
+            <div class="small-logo">
+
+                <div class="small-logo-icon">
+                    🎓
+                </div>
+
+
+                <div class="small-logo-name">
+
+                    Edu<span>Nest</span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ICON -->
+
+            <div class="welcome-icon">
+                ✨
+            </div>
+
+
+
+            <!-- HEADING -->
+
+            <h2>
+                Create Account
+            </h2>
+
+
+            <p class="subtitle">
+
+                Join EduNest and organize your academic life.
+
+            </p>
+
+
+
+            <!-- =========================
+                 REGISTER FORM
+            ========================= -->
+
+            <form action="/register" method="POST">
+
+
+                <!-- FULL NAME -->
+
+                <div class="form-group">
+
+                    <label for="fullname">
+                        Full Name
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            👤
+                        </span>
+
+
+                        <input
+                            type="text"
+                            id="fullname"
+                            name="fullname"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+
+                    <div class="input-box">
+
+                        
+
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+
+                    <div class="input-box">
+
+                        
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Choose a username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+
+                    <div class="input-box">
+
+                       
+
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button
+                    type="submit"
+                    class="register-button"
+                >
+
+                    <span>
+                        Create my EduNest account
+                    </span>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- LOGIN -->
+
+            <div class="login-text">
+
+                Already have an account?
+
+                <a href="/">
+                    Login →
+                </a>
+
+            </div>
+
+
+
+            <!-- SECURITY -->
+
+            <div class="security">
+
+                Secure. Simple. Smart. That's EduNest.
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+<script>
+
+function togglePassword() {
+
+    const password =
+        document.getElementById("password");
+
+    const button =
+        document.querySelector(".password-toggle");
+
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        button.textContent = "";
+
+    }
+
+    else {
+
+        password.type = "password";
+
+        button.textContent = "👁";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>
+

@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduNest | Performance</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(
+                    circle at 90% 5%,
+                    rgba(23,105,224,.10),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 5% 90%,
+                    rgba(8,165,139,.10),
+                    transparent 30%
+                ),
+                #f4f8fb;
+
+            color: #172554;
+            padding: 30px;
+        }
+
+        .page-container {
+            width: min(1200px, 94%);
+            margin: auto;
+        }
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-label {
+            color: #1769e0;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .top-header h1 {
+            font-size: 30px;
+            color: #172554;
+            margin-bottom: 6px;
+        }
+
+        .top-header p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .dashboard-btn {
+            text-decoration: none;
+            background: white;
+            color: #1769e0;
+            border: 1px solid #dce6ef;
+            padding: 11px 17px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .dashboard-btn:hover {
+            border-color: #1769e0;
+        }
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .performance-hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+
+            padding: 30px;
+            margin-bottom: 20px;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e8f5ff,
+                    #edfafa
+                );
+
+            border: 1px solid #d4ebf2;
+
+            box-shadow:
+                0 12px 35px
+                rgba(20,80,110,.07);
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-small {
+            color: #1769e0;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+
+        .hero-content h2 {
+            font-size: 27px;
+            margin: 8px 0;
+        }
+
+        .hero-content p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 650px;
+        }
+
+        /* =========================================
+           MAIN CIRCLE
+        ========================================= */
+
+        .main-circle {
+
+            width: 155px;
+            height: 155px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                conic-gradient(
+                    #1769e0
+                    calc(var(--overall, 0) * 1%),
+                    #dfeaf1
+                    0
+                );
+
+            flex-shrink: 0;
+        }
+
+        .circle-inner {
+
+            width: 115px;
+            height: 115px;
+
+            border-radius: 50%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            background: white;
+        }
+
+        .percentage-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: #172554;
+        }
+
+        .percentage-label {
+            font-size: 10px;
+            color: #8b9aaa;
+            margin-top: 3px;
+        }
+
+        /* =========================================
+           STATS
+        ========================================= */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #dce6ef;
+            border-radius: 17px;
+            padding: 20px;
+
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            box-shadow:
+                0 8px 24px
+                rgba(20,50,80,.05);
+        }
+
+        .stat-icon {
+
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #fff4df;
+
+            font-size: 20px;
+        }
+
+        .stat-icon.blue {
+            background: #e8f5ff;
+        }
+
+        .stat-icon.pink {
+            background: #f8edff;
+        }
+
+        .stat-card span {
+            display: block;
+            color: #8b9aaa;
+            font-size: 10px;
+            margin-bottom: 3px;
+        }
+
+        .stat-card strong {
+            font-size: 22px;
+            color: #172554;
+        }
+
+        /* =========================================
+           INPUT PANEL
+        ========================================= */
+
+        .input-panel {
+
+            background: white;
+
+            border: 1px solid #dce6ef;
+
+            border-radius: 19px;
+
+            padding: 23px;
+
+            margin-bottom: 22px;
+
+            box-shadow:
+                0 8px 24px
+                rgba(20,50,80,.05);
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: #1769e0;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            margin-bottom: 5px;
+        }
+
+        .section-heading h2 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .section-heading p {
+            color: #8b9aaa;
+            font-size: 11px;
+        }
+
+        .marks-form {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr
+                1fr
+                1fr
+                auto;
+
+            gap: 12px;
+
+            margin-top: 20px;
+
+            align-items: end;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            margin-bottom: 6px;
+        }
+
+        .input-group input,
+        .input-group select {
+
+            width: 100%;
+
+            height: 44px;
+
+            padding: 0 13px;
+
+            background: #fbfdff;
+
+            color: #172554;
+
+            border: 1px solid #dce6ef;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            font-size: 12px;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #1769e0;
+            box-shadow:
+                0 0 0 3px rgba(23,105,224,.08);
+        }
+
+        .add-btn {
+
+            height: 44px;
+
+            border: none;
+
+            padding: 0 19px;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1769e0,
+                    #08a58b
+                );
+
+            color: white;
+
+            font-size: 12px;
+
+            font-weight: 750;
+
+            cursor: pointer;
+
+            white-space: nowrap;
+
+        }
+
+        .add-btn:hover {
+            transform: translateY(-1px);
+            box-shadow:
+                0 8px 18px
+                rgba(23,105,224,.15);
+        }
+
+        /* =========================================
+           PERFORMANCE SECTION
+        ========================================= */
+
+        .subjects-section {
+
+            background: white;
+
+            border: 1px solid #dce6ef;
+
+            border-radius: 19px;
+
+            padding: 23px;
+
+            margin-bottom: 22px;
+
+            box-shadow:
+                0 8px 24px
+                rgba(20,50,80,.05);
+        }
+
+        .subject-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-top: 20px;
+        }
+
+        .subject-card {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffffff,
+                    #f8fbfd
+                );
+
+            border:
+                1px solid #dce6ef;
+
+            border-radius: 17px;
+
+            padding: 20px;
+
+            text-align: center;
+
+            transition: .25s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 10px 25px
+                rgba(20,50,80,.08);
+        }
+
+        .subject-top {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 14px;
+        }
+
+        .subject-icon {
+
+            width: 40px;
+            height: 40px;
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #eef8fc;
+
+            font-size: 19px;
+        }
+
+        .delete-icon {
+
+            width: 32px;
+            height: 32px;
+
+            border-radius: 9px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-decoration: none;
+
+            color: #ef4444;
+
+            background: #fff1f2;
+
+            font-size: 14px;
+        }
+
+        .subject-card h3 {
+
+            font-size: 18px;
+
+            margin-bottom: 4px;
+
+            color: #172554;
+        }
+
+        .marks-text {
+
+            color: #8b9aaa;
+
+            font-size: 11px;
+
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           SEMESTER CIRCLE
+        ========================================= */
+
+        .subject-circle {
+
+            width: 120px;
+            height: 120px;
+
+            border-radius: 50%;
+
+            margin:
+                10px auto 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                conic-gradient(
+                    #1769e0 var(--percentage),
+                    #e5edf2 0
+                );
+
+        }
+
+        .subject-circle-inner {
+
+            width: 88px;
+            height: 88px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+        }
+
+        .subject-circle-inner strong {
+
+            font-size: 21px;
+
+            color: #172554;
+        }
+
+        /* =========================================
+           STATUS
+        ========================================= */
+
+        .performance-status {
+
+            display: inline-block;
+
+            padding: 7px 11px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+        .performance-status.excellent {
+
+            color: #047857;
+            background: #ecfdf5;
+        }
+
+        .performance-status.good {
+
+            color: #1769e0;
+            background: #eff6ff;
+        }
+
+        .performance-status.average {
+
+            color: #a16207;
+            background: #fffbeb;
+        }
+
+        .performance-status.poor {
+
+            color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .empty-state {
+
+            grid-column: 1 / -1;
+
+            padding: 50px 20px;
+
+            text-align: center;
+
+            border:
+                1px dashed #cddbe5;
+
+            border-radius: 16px;
+
+            color: #8b9aaa;
+        }
+
+        .empty-icon {
+
+            font-size: 42px;
+
+            margin-bottom: 10px;
+        }
+
+        .empty-state h3 {
+
+            color: #172554;
+
+            margin-bottom: 6px;
+
+            font-size: 17px;
+        }
+
+        .empty-state p {
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           MOTIVATION
+        ========================================= */
+
+        .motivation-card {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            padding: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef8ff,
+                    #effbf8
+                );
+
+            border:
+                1px solid #dcecf1;
+
+            border-radius: 17px;
+
+            margin-bottom: 25px;
+        }
+
+        .motivation-icon {
+
+            width: 45px;
+            height: 45px;
+
+            border-radius: 13px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: white;
+
+            font-size: 21px;
+
+            flex-shrink: 0;
+        }
+
+        .motivation-card h2 {
+
+            font-size: 16px;
+
+            margin-bottom: 4px;
+        }
+
+        .motivation-card p {
+
+            color: #718096;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+        }
+
+        footer {
+
+            text-align: center;
+
+            color: #8b9aaa;
+
+            font-size: 10px;
+
+            padding: 5px 0 20px;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media(max-width: 1000px) {
+
+            .marks-form {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .add-btn {
+                width: 100%;
+            }
+
+            .subject-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 750px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .top-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .performance-hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin: auto;
+            }
+
+            .stats-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .marks-form {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .subject-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div>
+
+            <div class="page-label">
+                📈 ACADEMIC TRACKER
+            </div>
+
+            <h1>
+                Performance Overview
+            </h1>
+
+            <p>
+                Understand your academic progress and keep improving.
+            </p>
+
+        </div>
+
+        <a
+            href="/dashboard"
+            class="dashboard-btn">
+
+            ← Dashboard
+
+        </a>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="performance-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-small">
+                YOUR OVERALL PERFORMANCE
+            </span>
+
+            <h2>
+                Keep pushing forward! 🚀
+            </h2>
+
+            <p>
+                Your overall percentage is calculated automatically
+                from the performance records you add below.
+            </p>
+
+        </div>
+
+
+        {% set overall = overall_percentage|default(0)|float %}
+
+        <div
+            class="main-circle"
+            style="--overall: {{ overall }};">
+
+            <div class="circle-inner">
+
+                <span class="percentage-number">
+                    {{ overall }}%
+                </span>
+
+                <span class="percentage-label">
+                    Overall
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUICK STATS -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🎯
+            </div>
+
+            <div>
+
+                <span>
+                    Overall Percentage
+                </span>
+
+                <strong>
+                    {{ overall }}%
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                📚
+            </div>
+
+            <div>
+
+                <span>
+                    Records
+                </span>
+
+                <strong>
+                    {{ percentage|length if percentage is defined else 0 }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon pink">
+                🏆
+            </div>
+
+            <div>
+
+                <span>
+                    Performance Level
+                </span>
+
+                <strong>
+
+                    {% if overall >= 75 %}
+                        Excellent
+                    {% elif overall >= 60 %}
+                        Good
+                    {% elif overall >= 40 %}
+                        Average
+                    {% else %}
+                        Improve
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADD PERFORMANCE -->
+
+    <section class="input-panel">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-tag">
+                    ADD PERFORMANCE
+                </span>
+
+                <h2>
+                    Record Your Marks
+                </h2>
+
+                <p>
+                    Enter semester marks and EduNest will calculate the percentage automatically.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form
+            action="/add_percentage"
+            method="POST"
+            class="marks-form">
+
+
+            <!-- SEMESTER -->
+
+            <div class="input-group">
+
+                <label for="semester">
+                    Semester
+                </label>
+
+                <select
+                    id="semester"
+                    name="semester"
+                    required>
+
+                    <option value="">
+                        Select Semester
+                    </option>
+
+                    <option value="Semester 1">
+                        Semester 1
+                    </option>
+
+                    <option value="Semester 2">
+                        Semester 2
+                    </option>
+
+                    <option value="Semester 3">
+                        Semester 3
+                    </option>
+
+                    <option value="Semester 4">
+                        Semester 4
+                    </option>
+
+                    <option value="Semester 5">
+                        Semester 5
+                    </option>
+
+                    <option value="Semester 6">
+                        Semester 6
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- MARKS -->
+
+            <div class="input-group">
+
+                <label for="marks">
+                    Marks Obtained
+                </label>
+
+                <input
+                    type="number"
+                    id="marks"
+                    name="marks"
+                    placeholder="e.g. 85"
+                    min="0"
+                    step="0.01"
+                    required>
+
+            </div>
+
+
+            <!-- TOTAL -->
+
+            <div class="input-group">
+
+                <label for="total">
+                    Total Marks
+                </label>
+
+                <input
+                    type="number"
+                    id="total"
+                    name="total"
+                    placeholder="e.g. 100"
+                    min="1"
+                    step="0.01"
+                    required>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="add-btn">
+
+                + Add Marks
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- PERFORMANCE RECORDS -->
+
+    <section class="subjects-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-tag">
+                    PERFORMANCE ANALYSIS
+                </span>
+
+                <h2>
+                    Semester-wise Performance
+                </h2>
+
+                <p>
+                    Your saved academic performance records.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="subject-grid">
+
+
+            {% if percentage %}
+
+
+                {% for row in percentage %}
+
+                    {% set percent = row[3]|float %}
+
+                    <div class="subject-card">
+
+                        <div class="subject-top">
+
+                            <div class="subject-icon">
+                                📘
+                            </div>
+
+                            <a
+                                href="/delete_percentage/{{ row[0] }}"
+                                class="delete-icon"
+                                title="Delete Record">
+
+                                🗑
+
+                            </a>
+
+                        </div>
+
+
+                        <h3>
+                            {{ row[2] }}
+                        </h3>
+
+
+                        <p class="marks-text">
+                            Performance Record
+                        </p>
+
+
+                        <!-- CIRCLE -->
+
+                        <div
+                            class="subject-circle"
+                            style="--percentage: {{ [percent, 100]|min }}%;">
+
+                            <div class="subject-circle-inner">
+
+                                <strong>
+                                    {{ percent }}%
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- STATUS -->
+
+                        {% if percent >= 75 %}
+
+                            <div
+                                class="performance-status excellent">
+
+                                ✨ Excellent Performance
+
+                            </div>
+
+                        {% elif percent >= 60 %}
+
+                            <div
+                                class="performance-status good">
+
+                                🟢 Good Performance
+
+                            </div>
+
+                        {% elif percent >= 40 %}
+
+                            <div
+                                class="performance-status average">
+
+                                🟡 Average Performance
+
+                            </div>
+
+                        {% else %}
+
+                            <div
+                                class="performance-status poor">
+
+                                🔴 Needs Improvement
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        No Performance Data Yet
+                    </h3>
+
+                    <p>
+                        Add your semester marks above to start
+                        tracking your academic performance.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </section>
+
+
+    <!-- MOTIVATION -->
+
+    <section class="motivation-card">
+
+        <div class="motivation-icon">
+            🌟
+        </div>
+
+        <div>
+
+            <h2>
+                Small progress is still progress.
+            </h2>
+
+            <p>
+                Keep tracking your marks, identify weaker areas,
+                and work consistently toward your academic goals.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        EduNest · Your All-in-One Student Companion ✨
+    </footer>
+
+</div>
+
+
+</body>
+
+</html>

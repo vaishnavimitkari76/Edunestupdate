@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduNest | Student Analytics</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            background: #080c12;
+
+            color: #eef2f7;
+
+            padding: 30px 20px 50px;
+
+        }
+
+        .page {
+
+            width: min(900px, 96%);
+
+            margin: auto;
+
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+
+            margin-bottom: 18px;
+
+        }
+
+        .header h1 {
+
+            font-size: 25px;
+
+            font-weight: 750;
+
+            color: #f1f5f9;
+
+            margin-bottom: 4px;
+
+        }
+
+        .header p {
+
+            color: #7d8996;
+
+            font-size: 10px;
+
+        }
+
+        .back-btn {
+
+            text-decoration: none;
+
+            color: #aeb8c4;
+
+            background: #101720;
+
+            border: 1px solid #222c37;
+
+            padding: 9px 13px;
+
+            border-radius: 8px;
+
+            font-size: 9px;
+
+        }
+
+        .back-btn:hover {
+
+            color: white;
+
+            border-color: #3e9cff;
+
+        }
+
+
+        /* =========================================
+           CARD
+        ========================================= */
+
+        .card {
+
+            background: #0d131b;
+
+            border: 1px solid #202a35;
+
+            border-radius: 9px;
+
+            padding: 14px;
+
+            margin-bottom: 10px;
+
+            box-shadow:
+                0 10px 28px rgba(0,0,0,.15);
+
+        }
+
+        .card-title {
+
+            margin-bottom: 10px;
+
+        }
+
+        .card-title h2 {
+
+            font-size: 11px;
+
+            color: #f1f5f9;
+
+            margin-bottom: 3px;
+
+        }
+
+        .card-title p {
+
+            color: #687583;
+
+            font-size: 7px;
+
+        }
+
+
+        /* =========================================
+           OVERALL SCORE
+        ========================================= */
+
+        .score-box {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+        }
+
+        .score-circle {
+
+            width: 105px;
+
+            height: 105px;
+
+            border-radius: 50%;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                conic-gradient(
+                    #3e9cff
+                    {{ academic_score|default(0)|float }}%,
+                    #182532
+                    0
+                );
+
+        }
+
+        .score-inner {
+
+            width: 75px;
+
+            height: 75px;
+
+            border-radius: 50%;
+
+            background: #0d131b;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+        .score-inner strong {
+
+            font-size: 20px;
+
+            color: #ffffff;
+
+        }
+
+        .score-inner span {
+
+            font-size: 6px;
+
+            color: #70808e;
+
+            margin-top: 2px;
+
+        }
+
+        .score-info {
+
+            flex: 1;
+
+        }
+
+        .score-info h3 {
+
+            font-size: 17px;
+
+            margin-bottom: 6px;
+
+        }
+
+        .score-badge {
+
+            display: inline-block;
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            background: #122238;
+
+            color: #4aa5ff;
+
+            font-size: 7px;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+
+        }
+
+        .score-info p {
+
+            color: #7c8996;
+
+            font-size: 9px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* =========================================
+           OVERALL ACADEMIC PERFORMANCE
+        ========================================= */
+
+        .bar-chart {
+
+            height: 220px;
+
+            display: flex;
+
+            justify-content: space-around;
+
+            align-items: flex-end;
+
+            padding: 15px 35px 32px;
+
+            background:
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0,
+                    transparent 39px,
+                    rgba(255,255,255,.035) 40px
+                );
+
+            border-bottom: 1px solid #202a35;
+
+        }
+
+        .bar-item {
+
+            width: 130px;
+
+            height: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: flex-end;
+
+            position: relative;
+
+        }
+
+        .bar-value {
+
+            color: #d5dde5;
+
+            font-size: 9px;
+
+            margin-bottom: 5px;
+
+        }
+
+        .bar {
+
+            width: 38px;
+
+            max-height: 145px;
+
+            min-height: 3px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #49a5ff,
+                    #2b86df
+                );
+
+            border-radius:
+                4px 4px 0 0;
+
+            box-shadow:
+                0 0 15px
+                rgba(62,156,255,.12);
+
+        }
+
+        .bar-label {
+
+            position: absolute;
+
+            bottom: -23px;
+
+            color: #6c7986;
+
+            font-size: 8px;
+
+            white-space: nowrap;
+
+        }
+
+
+        /* =========================================
+           TWO CHARTS
+        ========================================= */
+
+        .two {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 10px;
+
+        }
+
+
+        /* =========================================
+           ASSIGNMENT ANALYSIS
+        ========================================= */
+
+        .assignment-chart {
+
+            height: 175px;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: space-around;
+
+            padding: 15px 25px 30px;
+
+            background:
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0,
+                    transparent 29px,
+                    rgba(255,255,255,.035) 30px
+                );
+
+        }
+
+        .assignment-item {
+
+            width: 70px;
+
+            height: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: flex-end;
+
+            align-items: center;
+
+        }
+
+        .assignment-number {
+
+            color: #c8d1da;
+
+            font-size: 8px;
+
+            margin-bottom: 5px;
+
+        }
+
+        .assignment-bar {
+
+            width: 25px;
+
+            min-height: 3px;
+
+            max-height: 105px;
+
+            background: #3e9cff;
+
+            border-radius:
+                3px 3px 0 0;
+
+        }
+
+        .assignment-label {
+
+            color: #697683;
+
+            font-size: 7px;
+
+            margin-top: 6px;
+
+            text-align: center;
+
+        }
+
+
+        /* =========================================
+           ATTENDANCE DOUGHNUT
+        ========================================= */
+
+        .donut-area {
+
+            height: 175px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+
+        }
+
+        .donut {
+
+            width: 115px;
+
+            height: 115px;
+
+            border-radius: 50%;
+
+            background:
+                conic-gradient(
+                    #3e9cff
+                    0% {{ [attendance_percentage|default(0)|float,100]|min }}%,
+                    #1b2937
+                    {{ [attendance_percentage|default(0)|float,100]|min }}% 100%
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+        .donut-inner {
+
+            width: 80px;
+
+            height: 80px;
+
+            border-radius: 50%;
+
+            background: #0d131b;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+        .donut-inner strong {
+
+            font-size: 20px;
+
+            color: white;
+
+        }
+
+        .donut-inner span {
+
+            color: #71808d;
+
+            font-size: 7px;
+
+            margin-top: 2px;
+
+        }
+
+        .donut-legend {
+
+            position: absolute;
+
+            bottom: 8px;
+
+            display: flex;
+
+            gap: 15px;
+
+            font-size: 7px;
+
+            color: #71808d;
+
+        }
+
+        .legend-dot {
+
+            display: inline-block;
+
+            width: 6px;
+
+            height: 6px;
+
+            border-radius: 50%;
+
+            margin-right: 4px;
+
+        }
+
+        .present {
+
+            background: #3e9cff;
+
+        }
+
+        .remaining {
+
+            background: #1b2937;
+
+        }
+
+
+        /* =========================================
+           PERFORMANCE COMPARISON
+        ========================================= */
+
+        .comparison {
+
+            height: 220px;
+
+            padding: 15px 25px 25px;
+
+            background:
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0,
+                    transparent 39px,
+                    rgba(255,255,255,.035) 40px
+                );
+
+            position: relative;
+
+        }
+
+        .comparison-lines {
+
+            position: absolute;
+
+            left: 40px;
+
+            right: 30px;
+
+            top: 20px;
+
+            bottom: 40px;
+
+        }
+
+        .comparison-lines::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+
+            right: 0;
+
+            bottom: 0;
+
+            height: 1px;
+
+            background: #263441;
+
+        }
+
+        .comparison-line {
+
+            position: absolute;
+
+            left: 0;
+
+            right: 0;
+
+            bottom: 0;
+
+            height: 100%;
+
+        }
+
+        .comparison-line::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 10px;
+
+            height: 10px;
+
+            border-radius: 50%;
+
+            background: #3e9cff;
+
+            left: 0;
+
+            bottom: {{ [attendance_percentage|default(0)|float,100]|min }}%;
+
+            transform: translateY(50%);
+
+            box-shadow:
+                0 0 10px rgba(62,156,255,.25);
+
+        }
+
+        .comparison-line::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 10px;
+
+            height: 10px;
+
+            border-radius: 50%;
+
+            background: #3e9cff;
+
+            right: 0;
+
+            bottom: {{ [mission_percentage|default(0)|float,100]|min }}%;
+
+            transform: translateY(50%);
+
+            box-shadow:
+                0 0 10px rgba(62,156,255,.25);
+
+        }
+
+        .comparison-bar-line {
+
+            position: absolute;
+
+            height: 2px;
+
+            background: #3e9cff;
+
+            left: 0;
+
+            right: 0;
+
+            bottom: 48%;
+
+            transform: rotate(
+                {{ (assignment_percentage|default(0)|float -
+                    attendance_percentage|default(0)|float) * 0.12 }}deg
+            );
+
+            transform-origin: left center;
+
+        }
+
+        .comparison-labels {
+
+            position: absolute;
+
+            left: 40px;
+
+            right: 30px;
+
+            bottom: 8px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            color: #687583;
+
+            font-size: 7px;
+
+        }
+
+
+        /* =========================================
+           SUBJECT PERFORMANCE
+        ========================================= */
+
+        .subject-row {
+
+            display: grid;
+
+            grid-template-columns:
+                85px 1fr 40px;
+
+            gap: 10px;
+
+            align-items: center;
+
+            margin-bottom: 13px;
+
+        }
+
+        .subject-name {
+
+            color: #9ca8b4;
+
+            font-size: 8px;
+
+            text-align: right;
+
+        }
+
+        .subject-track {
+
+            height: 13px;
+
+            background: #18232e;
+
+            border-radius: 3px;
+
+            overflow: hidden;
+
+        }
+
+        .subject-fill {
+
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #318de8,
+                    #48a7ff
+                );
+
+            border-radius: 3px;
+
+        }
+
+        .subject-value {
+
+            color: #7b8895;
+
+            font-size: 8px;
+
+        }
+
+        .empty {
+
+            text-align: center;
+
+            padding: 35px;
+
+            color: #687583;
+
+            font-size: 9px;
+
+        }
+
+
+        /* =========================================
+           QUICK STATS
+        ========================================= */
+
+        .quick {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 8px;
+
+        }
+
+        .quick-card {
+
+            background: #0e151d;
+
+            border:
+                1px solid #202a35;
+
+            border-radius: 7px;
+
+            padding: 12px;
+
+            text-align: center;
+
+        }
+
+        .quick-card strong {
+
+            display: block;
+
+            font-size: 16px;
+
+            color: #3e9cff;
+
+            margin-bottom: 3px;
+
+        }
+
+        .quick-card span {
+
+            color: #687583;
+
+            font-size: 7px;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media(max-width:700px) {
+
+            body {
+                padding: 18px 12px 35px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .two {
+                grid-template-columns: 1fr;
+            }
+
+            .quick {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+            .score-box {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div>
+
+            <h1>
+                Student Analytics
+            </h1>
+
+            <p>
+                Overall academic performance based on your EduNest activity.
+            </p>
+
+        </div>
+
+
+        <a
+            href="/dashboard"
+            class="back-btn">
+
+            ← Dashboard
+
+        </a>
+
+    </div>
+
+
+    <!-- OVERALL SCORE -->
+
+    <section class="card">
+
+        <div class="card-title">
+
+            <h2>
+                Academic Health Overview
+            </h2>
+
+            <p>
+                Your overall performance calculated from EduNest activity.
+            </p>
+
+        </div>
+
+
+        <div class="score-box">
+
+            <div class="score-circle">
+
+                <div class="score-inner">
+
+                    <strong>
+                        {{ academic_score|default(0)|round(0) }}%
+                    </strong>
+
+                    <span>
+                        SCORE
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="score-info">
+
+                <div class="score-badge">
+                    {{ performance_level|default("Needs Improvement") }}
+                </div>
+
+                <h3>
+                    Your Academic Overview
+                </h3>
+
+                <p>
+                    {{ performance_message|default(
+                        "Keep using EduNest regularly to improve your academic progress."
+                    ) }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OVERALL ACADEMIC PERFORMANCE -->
+
+    <section class="card">
+
+        <div class="card-title">
+
+            <h2>
+                Overall Academic Performance
+            </h2>
+
+            <p>
+                Comparison of your major academic activities.
+            </p>
+
+        </div>
+
+
+        <div class="bar-chart">
+
+
+            <div class="bar-item">
+
+                <div class="bar-value">
+                    {{ attendance_percentage|default(0) }}%
+                </div>
+
+                <div
+                    class="bar"
+                    style="height: {{ [attendance_percentage|default(0)|float,100]|min }}%;">
+                </div>
+
+                <div class="bar-label">
+                    Attendance
+                </div>
+
+            </div>
+
+
+            <div class="bar-item">
+
+                <div class="bar-value">
+                    {{ assignment_percentage|default(0) }}%
+                </div>
+
+                <div
+                    class="bar"
+                    style="height: {{ [assignment_percentage|default(0)|float,100]|min }}%;">
+                </div>
+
+                <div class="bar-label">
+                    Assignments
+                </div>
+
+            </div>
+
+
+            <div class="bar-item">
+
+                <div class="bar-value">
+                    {{ mission_percentage|default(0) }}%
+                </div>
+
+                <div
+                    class="bar"
+                    style="height: {{ [mission_percentage|default(0)|float,100]|min }}%;">
+                </div>
+
+                <div class="bar-label">
+                    Daily Missions
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ASSIGNMENTS + ATTENDANCE -->
+
+    <div class="two">
+
+
+        <!-- ASSIGNMENT -->
+
+        <section class="card">
+
+            <div class="card-title">
+
+                <h2>
+                    Assignment Analysis
+                </h2>
+
+                <p>
+                    Completed, pending and total assignments.
+                </p>
+
+            </div>
+
+
+            <div class="assignment-chart">
+
+
+                <div class="assignment-item">
+
+                    <div class="assignment-number">
+                        {{ completed_assignments|default(0) }}
+                    </div>
+
+                    <div
+                        class="assignment-bar"
+                        style="height: {{ [completed_assignments|default(0)|int * 15,105]|min }}px;">
+                    </div>
+
+                    <div class="assignment-label">
+                        Completed
+                    </div>
+
+                </div>
+
+
+                <div class="assignment-item">
+
+                    <div class="assignment-number">
+                        {{ pending_assignments|default(0) }}
+                    </div>
+
+                    <div
+                        class="assignment-bar"
+                        style="
+                            height:
+                            {{ [pending_assignments|default(0)|int * 15,105]|min }}px;
+                            opacity:.45;
+                        ">
+                    </div>
+
+                    <div class="assignment-label">
+                        Pending
+                    </div>
+
+                </div>
+
+
+                <div class="assignment-item">
+
+                    <div class="assignment-number">
+                        {{ total_assignments|default(0) }}
+                    </div>
+
+                    <div
+                        class="assignment-bar"
+                        style="
+                            height:
+                            {{ [total_assignments|default(0)|int * 15,105]|min }}px;
+                            opacity:.75;
+                        ">
+                    </div>
+
+                    <div class="assignment-label">
+                        Total
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ATTENDANCE -->
+
+        <section class="card">
+
+            <div class="card-title">
+
+                <h2>
+                    Attendance Analysis
+                </h2>
+
+                <p>
+                    Overall attendance percentage.
+                </p>
+
+            </div>
+
+
+            <div class="donut-area">
+
+                <div
+                    class="donut">
+
+                    <div class="donut-inner">
+
+                        <strong>
+                            {{ attendance_percentage|default(0)|round(0) }}%
+                        </strong>
+
+                        <span>
+                            ATTENDANCE
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="donut-legend">
+
+                    <span>
+                        <span class="legend-dot present"></span>
+                        Present
+                    </span>
+
+                    <span>
+                        <span class="legend-dot remaining"></span>
+                        Remaining
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+
+    <!-- PERFORMANCE COMPARISON -->
+
+    <section class="card">
+
+        <div class="card-title">
+
+            <h2>
+                Performance Comparison
+            </h2>
+
+            <p>
+                Academic activity trend comparison.
+            </p>
+
+        </div>
+
+
+        <div class="comparison">
+
+            <div class="comparison-lines">
+
+                <div class="comparison-line">
+
+                    <div class="comparison-bar-line"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="comparison-labels">
+
+                <span>
+                    Attendance
+                </span>
+
+                <span>
+                    Assignments
+                </span>
+
+                <span>
+                    Daily Missions
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUBJECT PERFORMANCE -->
+
+    <section class="card">
+
+        <div class="card-title">
+
+            <h2>
+                Subject-wise Performance
+            </h2>
+
+            <p>
+                Attendance performance by subject.
+            </p>
+
+        </div>
+
+
+        {% if subjects %}
+
+            {% for subject in subjects %}
+
+                <div class="subject-row">
+
+                    <div class="subject-name">
+                        {{ subject.name }}
+                    </div>
+
+
+                    <div class="subject-track">
+
+                        <div
+                            class="subject-fill"
+                            style="
+                                width:
+                                {{ [subject.percentage|default(0)|float,100]|min }}%;
+                            ">
+                        </div>
+
+                    </div>
+
+
+                    <div class="subject-value">
+
+                        {{ subject.percentage|default(0) }}%
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+
+                📚 No subject attendance data available yet.
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- QUICK SUMMARY -->
+
+    <div class="quick">
+
+
+        <div class="quick-card">
+
+            <strong>
+                {{ total_notes|default(0) }}
+            </strong>
+
+            <span>
+                Notes
+            </span>
+
+        </div>
+
+
+        <div class="quick-card">
+
+            <strong>
+                {{ total_reminders|default(0) }}
+            </strong>
+
+            <span>
+                Reminders
+            </span>
+
+        </div>
+
+
+        <div class="quick-card">
+
+            <strong>
+                {{ best_streak|default(0) }}
+            </strong>
+
+            <span>
+                Best Streak
+            </span>
+
+        </div>
+
+
+        <div class="quick-card">
+
+            <strong>
+                {{ total_achievements|default(0) }}
+            </strong>
+
+            <span>
+                Achievements
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

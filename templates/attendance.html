@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduNest | Attendance</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='attendance.css') }}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="topbar">
+
+        <div>
+            <div class="brand">
+                EduNest
+            </div>
+
+            <h1>📊 Attendance Tracker</h1>
+
+            <p>
+                Monitor your attendance and stay on track with your academics.
+            </p>
+        </div>
+
+        <a href="/dashboard" class="back-btn">
+            ← Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- ================= OVERVIEW ================= -->
+
+    <section class="overview">
+
+        <!-- OVERALL CARD -->
+
+        <div class="overall-card">
+
+            <div class="overall-left">
+
+                <span class="small-label">
+                    OVERALL ATTENDANCE
+                </span>
+{% set total_attended = namespace(value=0) %}
+{% set total_classes = namespace(value=0) %}
+
+{% for row in attendance %}
+    {% set total_attended.value =
+        total_attended.value + (row[3] | int) %}
+
+    {% set total_classes.value =
+        total_classes.value + (row[4] | int) %}
+{% endfor %}
+
+                {% if total_classes.value > 0 %}
+                    {% set overall =
+                        (total_attended.value / total_classes.value * 100)
+                        | round(1) %}
+                {% else %}
+                    {% set overall = 0 %}
+                {% endif %}
+
+
+                <div class="overall-number">
+                    {{ overall }}%
+                </div>
+
+                <p>
+                    {% if overall >= 75 %}
+                        🎉 You're maintaining good attendance.
+                    {% elif overall >= 60 %}
+                        ⚠️ Your attendance needs some attention.
+                    {% else %}
+                        🚨 Your attendance is below the safe level.
+                    {% endif %}
+                </p>
+
+            </div>
+
+
+            <!-- CIRCULAR GRAPH -->
+
+            <div class="circle-wrapper">
+
+                <div class="attendance-circle"
+                     style="--percentage: {{ overall }}">
+
+                    <div class="circle-inner">
+                        <strong>{{ overall }}%</strong>
+                        <span>Attendance</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUMMARY CARDS -->
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <div class="summary-icon present">
+                    ✓
+                </div>
+
+                <div>
+                    <span>Classes Attended</span>
+                    <strong>{{ total_attended.value }}</strong>
+                </div>
+            </div>
+
+
+            <div class="summary-card">
+                <div class="summary-icon total">
+                    #
+                </div>
+
+                <div>
+                    <span>Total Classes</span>
+                    <strong>{{ total_classes.value }}</strong>
+                </div>
+            </div>
+
+
+            <div class="summary-card">
+                <div class="summary-icon target">
+                    🎯
+                </div>
+
+                <div>
+                    <span>Safe Target</span>
+                    <strong>75%</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ADD ATTENDANCE ================= -->
+
+    <section class="add-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Add Attendance</h2>
+
+                <p>
+                    Enter your subject attendance details.
+                </p>
+            </div>
+
+            <div class="section-icon">
+                ➕
+            </div>
+
+        </div>
+
+
+        <form action="/add_attendance"
+              method="POST"
+              class="attendance-form">
+
+            <div class="input-group">
+
+                <label>Subject Name</label>
+
+                <input
+                    type="text"
+                    name="subject"
+                    placeholder="e.g. Python"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Classes Attended</label>
+
+                <input
+                    type="number"
+                    name="attended"
+                    placeholder="e.g. 18"
+                    min="0"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Total Classes</label>
+
+                <input
+                    type="number"
+                    name="total"
+                    placeholder="e.g. 20"
+                    min="1"
+                    required>
+
+            </div>
+
+
+            <button type="submit" class="save-btn">
+                Save Attendance →
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ================= SUBJECT ATTENDANCE ================= -->
+
+    <section class="subjects-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Subject-wise Attendance</h2>
+
+                <p>
+                    Track attendance for each subject individually.
+                </p>
+            </div>
+
+            <span class="subject-count">
+                {{ attendance|length }} Subjects
+            </span>
+
+        </div>
+
+
+        {% if attendance %}
+
+        <div class="subject-grid">
+
+            {% for row in attendance %}
+
+            {% set percent =
+    ((row[3] | int) / (row[4] | int) * 100) | round(1) %}
+
+
+            <div class="subject-card">
+
+                <!-- CARD TOP -->
+
+                <div class="subject-top">
+
+                    <div class="subject-name">
+
+                        <div class="subject-icon">
+                            📘
+                        </div>
+
+                        <div>
+                            <h3>{{ row[2] }}</h3>
+
+                            <span>
+                                {{ row[3] }} / {{ row[4] }} classes
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <a href="/delete_attendance/{{ row[0] }}"
+                       class="delete-btn"
+                       title="Delete Attendance">
+                        🗑
+                    </a>
+
+                </div>
+
+
+                <!-- CIRCLE -->
+
+                <div class="subject-progress">
+
+                    <div class="mini-circle"
+                         style="--percentage: {{ percent }}">
+
+                        <div class="mini-circle-inner">
+                            <strong>{{ percent }}%</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="attendance-info">
+
+                        {% if percent >= 75 %}
+
+                            <span class="status good">
+                                ● Good Attendance
+                            </span>
+
+                            <p>
+                                Keep maintaining your attendance.
+                            </p>
+
+                        {% elif percent >= 60 %}
+
+                            <span class="status average">
+                                ● Average Attendance
+                            </span>
+
+                            <p>
+                                Try to attend more classes.
+                            </p>
+
+                        {% else %}
+
+                            <span class="status poor">
+                                ● Need Improvement
+                            </span>
+
+                            <p>
+                                Your attendance is below 60%.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS BAR -->
+
+                <div class="progress-section">
+
+                    <div class="progress-label">
+
+                        <span>Attendance Progress</span>
+
+                        <strong>{{ percent }}%</strong>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill"
+                        style="width: {{ percent }}%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DETAILS -->
+
+                <div class="subject-details">
+
+                    <div>
+                        <span>Attended</span>
+                        <strong>{{ row[3] }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Total</span>
+                        <strong>{{ row[4] }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Missed</span>
+                       <strong>{{ (row[4] | int) - (row[3] | int) }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY STATE -->
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                📊
+            </div>
+
+            <h3>No Attendance Added Yet</h3>
+
+            <p>
+                Add your first subject above to start tracking attendance.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ================= ATTENDANCE TIPS ================= -->
+
+    <section class="tips-card">
+
+        <div class="tips-icon">
+            💡
+        </div>
+
+        <div>
+
+            <h3>Attendance Tip</h3>
+
+            <p>
+                Aim to maintain at least <strong>75%</strong> attendance
+                in every subject. Regular attendance helps you stay
+                prepared for exams and avoid attendance shortages.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+        EduNest · Your All-in-One Student Companion ✨
+    </footer>
+
+</div>
+
+
+<!-- ================= ANIMATION ================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const circles =
+        document.querySelectorAll(
+            ".attendance-circle, .mini-circle"
+        );
+
+    circles.forEach(function(circle) {
+
+        const percentage =
+            parseFloat(
+                circle.style.getPropertyValue("--percentage")
+            ) || 0;
+
+        circle.style.setProperty(
+            "--percentage",
+            "0"
+        );
+
+        setTimeout(function() {
+
+            circle.style.setProperty(
+                "--percentage",
+                percentage
+            );
+
+        }, 200);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

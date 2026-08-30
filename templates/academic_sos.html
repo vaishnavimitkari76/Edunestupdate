@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Academic SOS | EduNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='academic_sos.css') }}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- TOP BAR -->
+
+    <div class="top-bar">
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            ← Dashboard
+        </a>
+
+        <div class="page-brand">
+            <span>EduNest</span>
+            <small>Student Support</small>
+        </div>
+
+    </div>
+
+
+    <!-- SOS HERO -->
+
+    <section class="sos-hero">
+
+        <div class="hero-content">
+
+            <div class="sos-badge">
+                🆘 ACADEMIC SOS
+            </div>
+
+            <h1>
+                Need a little
+                <span>academic rescue?</span>
+            </h1>
+
+            <p>
+                Don't panic. Tell EduNest what you're struggling with
+                and get a simple rescue plan to get back on track.
+            </p>
+
+            <div class="hero-actions">
+
+                <button class="primary-btn"
+                        onclick="startRescue()">
+
+                    🚨 Start Rescue Mode
+
+                </button>
+
+                <button class="secondary-btn"
+                        onclick="scrollToHelp()">
+
+                    Explore Help
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="pulse-ring ring-one"></div>
+            <div class="pulse-ring ring-two"></div>
+
+            <div class="sos-circle">
+
+                <span>🆘</span>
+
+                <small>
+                    SOS
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUICK STATUS -->
+
+    <section class="status-section">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="mini-label">
+                    QUICK CHECK
+                </span>
+
+                <h2>
+                    What's going on?
+                </h2>
+            </div>
+
+            <span class="status-dot">
+                ● Ready to help
+            </span>
+
+        </div>
+
+
+        <div class="problem-grid">
+
+            <button class="problem-card"
+                    onclick="selectProblem(this, 'Too many assignments')">
+
+                <div class="problem-icon">
+                    📚
+                </div>
+
+                <div>
+                    <h3>
+                        Too many assignments
+                    </h3>
+
+                    <p>
+                        Everything is piling up.
+                    </p>
+                </div>
+
+                <span class="arrow">
+                    →
+                </span>
+
+            </button>
+
+
+            <button class="problem-card"
+                    onclick="selectProblem(this, 'Exam pressure')">
+
+                <div class="problem-icon">
+                    📝
+                </div>
+
+                <div>
+                    <h3>
+                        Exam pressure
+                    </h3>
+
+                    <p>
+                        Exams are getting close.
+                    </p>
+                </div>
+
+                <span class="arrow">
+                    →
+                </span>
+
+            </button>
+
+
+            <button class="problem-card"
+                    onclick="selectProblem(this, 'Low attendance')">
+
+                <div class="problem-icon">
+                    📊
+                </div>
+
+                <div>
+                    <h3>
+                        Low attendance
+                    </h3>
+
+                    <p>
+                        Need to recover attendance.
+                    </p>
+                </div>
+
+                <span class="arrow">
+                    →
+                </span>
+
+            </button>
+
+
+            <button class="problem-card"
+                    onclick="selectProblem(this, 'Poor time management')">
+
+                <div class="problem-icon">
+                    ⏰
+                </div>
+
+                <div>
+                    <h3>
+                        Time management
+                    </h3>
+
+                    <p>
+                        Can't manage everything.
+                    </p>
+                </div>
+
+                <span class="arrow">
+                    →
+                </span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESCUE PLANNER -->
+
+    <section class="rescue-section"
+             id="rescueSection">
+
+        <div class="rescue-header">
+
+            <div>
+
+                <span class="mini-label">
+                    RESCUE MODE
+                </span>
+
+                <h2>
+                    Build your recovery plan
+                </h2>
+
+                <p>
+                    Select what needs your attention first.
+                </p>
+
+            </div>
+
+            <div class="rescue-status">
+                <span class="live-dot"></span>
+                Active
+            </div>
+
+        </div>
+
+
+        <div class="rescue-grid">
+
+
+            <!-- PRIORITY -->
+
+            <div class="rescue-card">
+
+                <div class="card-top">
+
+                    <div class="card-icon orange">
+                        🎯
+                    </div>
+
+                    <div>
+                        <h3>
+                            Priority
+                        </h3>
+
+                        <p>
+                            What should you tackle first?
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <select id="priority">
+
+                    <option value="">
+                        Select priority
+                    </option>
+
+                    <option>
+                        Urgent assignment
+                    </option>
+
+                    <option>
+                        Upcoming exam
+                    </option>
+
+                    <option>
+                        Attendance recovery
+                    </option>
+
+                    <option>
+                        Pending project
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TIME -->
+
+            <div class="rescue-card">
+
+                <div class="card-top">
+
+                    <div class="card-icon blue">
+                        ⏱️
+                    </div>
+
+                    <div>
+                        <h3>
+                            Available Time
+                        </h3>
+
+                        <p>
+                            How much time can you study?
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <select id="studyTime">
+
+                    <option value="">
+                        Select time
+                    </option>
+
+                    <option>
+                        30 minutes
+                    </option>
+
+                    <option>
+                        1 hour
+                    </option>
+
+                    <option>
+                        2 hours
+                    </option>
+
+                    <option>
+                        3+ hours
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ENERGY -->
+
+            <div class="rescue-card">
+
+                <div class="card-top">
+
+                    <div class="card-icon green">
+                        ⚡
+                    </div>
+
+                    <div>
+                        <h3>
+                            Energy Level
+                        </h3>
+
+                        <p>
+                            How are you feeling right now?
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="energy-buttons">
+
+                    <button onclick="setEnergy(this)">
+                        😴 Low
+                    </button>
+
+                    <button onclick="setEnergy(this)">
+                        🙂 Okay
+                    </button>
+
+                    <button onclick="setEnergy(this)">
+                        🔥 High
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <button class="generate-btn"
+                onclick="generatePlan()">
+
+            🚀 Generate My Rescue Plan
+
+            <span>
+                →
+            </span>
+
+        </button>
+
+    </section>
+
+
+    <!-- GENERATED PLAN -->
+
+    <section class="plan-section"
+             id="planSection">
+
+        <div class="plan-title">
+
+            <div class="plan-icon">
+                🛟
+            </div>
+
+            <div>
+
+                <span class="mini-label">
+                    YOUR RESCUE PLAN
+                </span>
+
+                <h2>
+                    Let's get you back on track
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="steps">
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <div>
+
+                    <h3>
+                        Start with the most urgent task
+                    </h3>
+
+                    <p>
+                        Don't try to complete everything at once.
+                        Focus on the task with the nearest deadline.
+                    </p>
+
+                </div>
+
+                <span class="step-check">
+                    ✓
+                </span>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <div>
+
+                    <h3>
+                        Use a focused study session
+                    </h3>
+
+                    <p>
+                        Put your phone away and work in one focused
+                        session before taking a short break.
+                    </p>
+
+                </div>
+
+                <span class="step-check">
+                    ✓
+                </span>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <div>
+
+                    <h3>
+                        Complete one small win
+                    </h3>
+
+                    <p>
+                        Finishing one task is better than worrying
+                        about ten unfinished tasks.
+                    </p>
+
+                </div>
+
+                <span class="step-check">
+                    ✓
+                </span>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    04
+                </div>
+
+                <div>
+
+                    <h3>
+                        Plan the next task
+                    </h3>
+
+                    <p>
+                        Add your next important task to your
+                        EduNest planner so you don't forget it.
+                    </p>
+
+                </div>
+
+                <span class="step-check">
+                    ✓
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="motivation">
+
+            <span>
+                💡
+            </span>
+
+            <p>
+                You don't have to fix everything today.
+                <strong>Just start with one thing.</strong>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>
+            EduNest
+        </span>
+
+        <p>
+            Your academic backup plan, whenever you need it.
+        </p>
+
+    </footer>
+
+</div>
+
+
+<script>
+
+let selectedProblem = "";
+let selectedEnergy = "";
+
+
+function selectProblem(card, problem) {
+
+    document
+        .querySelectorAll(".problem-card")
+        .forEach(item => {
+            item.classList.remove("selected");
+        });
+
+    card.classList.add("selected");
+
+    selectedProblem = problem;
+
+}
+
+
+function setEnergy(button) {
+
+    document
+        .querySelectorAll(".energy-buttons button")
+        .forEach(item => {
+            item.classList.remove("active");
+        });
+
+    button.classList.add("active");
+
+    selectedEnergy = button.innerText;
+
+}
+
+
+function startRescue() {
+
+    document
+        .getElementById("rescueSection")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+
+function scrollToHelp() {
+
+    document
+        .getElementById("rescueSection")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+
+function generatePlan() {
+
+    const priority =
+        document.getElementById("priority").value;
+
+    const time =
+        document.getElementById("studyTime").value;
+
+    if (!priority || !time) {
+
+        alert(
+            "Please select your priority and available study time."
+        );
+
+        return;
+
+    }
+
+    const plan =
+        document.getElementById("planSection");
+
+    plan.classList.add("show");
+
+    plan.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+</script>
+
+</body>
+</html>

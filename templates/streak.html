@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        EduNest | Study Streak
+    </title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 85% 5%,
+                    rgba(255,145,48,.10),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 5% 90%,
+                    rgba(23,105,224,.08),
+                    transparent 28%
+                ),
+                #f5f8fb;
+
+            color: #172554;
+
+            padding: 30px;
+
+        }
+
+
+        .page {
+
+            width:
+                min(1050px, 95%);
+
+            margin: auto;
+
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                flex-start;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .header h1 {
+
+            font-size: 30px;
+
+            font-weight: 800;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .header p {
+
+            color: #718096;
+
+            font-size: 12px;
+
+        }
+
+
+        .back-btn {
+
+            text-decoration: none;
+
+            background: white;
+
+            color: #1769e0;
+
+            border:
+                1px solid #dce6ef;
+
+            padding:
+                10px 16px;
+
+            border-radius: 10px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+        }
+
+
+        .back-btn:hover {
+
+            border-color:
+                #1769e0;
+
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff7ed,
+                    #fffdf8
+                );
+
+            border:
+                1px solid #f2dfc6;
+
+            border-radius: 22px;
+
+            padding: 28px;
+
+            display: grid;
+
+            grid-template-columns:
+                210px 1fr;
+
+            gap: 28px;
+
+            align-items: center;
+
+            margin-bottom: 18px;
+
+            box-shadow:
+                0 12px 35px
+                rgba(80,60,30,.06);
+
+        }
+
+
+        /* =========================================
+           FIRE CIRCLE
+        ========================================= */
+
+        .fire-circle {
+
+            width: 175px;
+
+            height: 175px;
+
+            border-radius: 50%;
+
+            margin: auto;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #fff7ed 0 52%,
+                    transparent 53%
+                ),
+                conic-gradient(
+                    #ff9d3d 0 100%,
+                    #f5e8d8 100%
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+
+            box-shadow:
+                0 0 0 8px #fffaf5,
+                0 12px 30px
+                rgba(255,145,48,.14);
+
+            animation:
+                firePulse 2s ease-in-out infinite;
+
+        }
+
+
+        .fire-inner {
+
+            width: 130px;
+
+            height: 130px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+        }
+
+
+        .fire-icon {
+
+            font-size: 34px;
+
+            margin-bottom: 2px;
+
+        }
+
+
+        .streak-number {
+
+            font-size: 34px;
+
+            font-weight: 850;
+
+            color: #ea7b16;
+
+            line-height: 1;
+
+        }
+
+
+        .streak-label {
+
+            color: #94a3b8;
+
+            font-size: 8px;
+
+            letter-spacing: 1.1px;
+
+            margin-top: 5px;
+
+            font-weight: 700;
+
+        }
+
+
+        @keyframes firePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.025);
+            }
+
+        }
+
+
+        /* =========================================
+           HERO TEXT
+        ========================================= */
+
+        .hero-text h2 {
+
+            font-size: 25px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .hero-text p {
+
+            color: #718096;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            max-width: 600px;
+
+        }
+
+
+        .motivation {
+
+            display: inline-block;
+
+            margin-top: 13px;
+
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            background: white;
+
+            border:
+                1px solid #f2e2d0;
+
+            color: #dc791b;
+
+            font-size: 9px;
+
+            font-weight: 750;
+
+        }
+
+
+        /* =========================================
+           BUTTON
+        ========================================= */
+
+        .mark-form {
+
+            margin-top: 17px;
+
+        }
+
+
+        .mark-btn {
+
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff8f2d,
+                    #f06b17
+                );
+
+            color: white;
+
+            padding:
+                11px 18px;
+
+            border-radius: 10px;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: .2s;
+
+            box-shadow:
+                0 8px 20px
+                rgba(240,107,23,.18);
+
+        }
+
+
+        .mark-btn:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 12px 24px
+                rgba(240,107,23,.22);
+
+        }
+
+
+        /* =========================================
+           STATS
+        ========================================= */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 13px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .stat {
+
+            background: white;
+
+            border:
+                1px solid #dce6ef;
+
+            border-radius: 16px;
+
+            padding: 18px;
+
+            box-shadow:
+                0 8px 22px
+                rgba(20,50,80,.04);
+
+        }
+
+
+        .stat-icon {
+
+            font-size: 22px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .stat-label {
+
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing: .8px;
+
+        }
+
+
+        .stat-value {
+
+            display: block;
+
+            color: #172554;
+
+            font-size: 27px;
+
+            font-weight: 800;
+
+            margin-top: 2px;
+
+        }
+
+
+        /* =========================================
+           WEEKLY TRACKER
+        ========================================= */
+
+        .card {
+
+            background: white;
+
+            border:
+                1px solid #dce6ef;
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            margin-bottom: 18px;
+
+            box-shadow:
+                0 8px 24px
+                rgba(20,50,80,.04);
+
+        }
+
+
+        .card-heading {
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .card-heading h2 {
+
+            font-size: 18px;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .card-heading p {
+
+            color: #8b9aaa;
+
+            font-size: 10px;
+
+        }
+
+
+        .week {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(7,1fr);
+
+            gap: 9px;
+
+        }
+
+
+        .day {
+
+            text-align: center;
+
+            padding:
+                12px 6px;
+
+            border-radius: 12px;
+
+            background: #f7fafc;
+
+            border:
+                1px solid #e6edf2;
+
+        }
+
+
+        .day-name {
+
+            color: #8b9aaa;
+
+            font-size: 9px;
+
+            margin-bottom: 8px;
+
+            font-weight: 700;
+
+        }
+
+
+        .day-dot {
+
+            width: 35px;
+
+            height: 35px;
+
+            border-radius: 50%;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #eef2f5;
+
+            font-size: 16px;
+
+        }
+
+
+        .day-caption {
+
+            color: #94a3b8;
+
+            font-size: 8px;
+
+            margin-top: 6px;
+
+        }
+
+
+        .day.active {
+
+            background:
+                #fff7ed;
+
+            border-color:
+                #f5ddc3;
+
+        }
+
+
+        .day.active .day-dot {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff9d3d,
+                    #ef711d
+                );
+
+            color: white;
+
+            box-shadow:
+                0 5px 12px
+                rgba(240,113,29,.18);
+
+        }
+
+
+        .day.active .day-caption {
+
+            color: #e67d1c;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =========================================
+           MILESTONES
+        ========================================= */
+
+        .milestones {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap: 11px;
+
+        }
+
+
+        .milestone {
+
+            border:
+                1px solid #e2eaf0;
+
+            border-radius: 13px;
+
+            padding: 14px;
+
+            background: #f8fbfd;
+
+            text-align: center;
+
+        }
+
+
+        .milestone-icon {
+
+            font-size: 25px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .milestone h3 {
+
+            font-size: 12px;
+
+            margin-bottom: 3px;
+
+        }
+
+
+        .milestone p {
+
+            color: #94a3b8;
+
+            font-size: 8px;
+
+        }
+
+
+        .milestone.locked {
+
+            opacity: .45;
+
+            filter:
+                grayscale(1);
+
+        }
+
+
+        /* =========================================
+           STATUS
+        ========================================= */
+
+        .status {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 13px 15px;
+
+            background: #f7fafc;
+
+            border:
+                1px solid #e3ebf0;
+
+            border-radius: 12px;
+
+        }
+
+
+        .status-dot {
+
+            width: 9px;
+
+            height: 9px;
+
+            background: #22c55e;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(34,197,94,.10);
+
+        }
+
+
+        .status-text {
+
+            color: #667788;
+
+            font-size: 10px;
+
+        }
+
+
+        .status-text strong {
+
+            color: #334155;
+
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .footer {
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+
+            padding-top: 5px;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media(max-width:750px) {
+
+            body {
+                padding: 18px;
+            }
+
+            .header {
+
+                flex-direction:
+                    column;
+
+                gap: 12px;
+
+            }
+
+            .hero {
+
+                grid-template-columns:
+                    1fr;
+
+                text-align: center;
+
+            }
+
+            .hero-text p {
+
+                margin: auto;
+
+            }
+
+            .stats {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+            .week {
+
+                grid-template-columns:
+                    repeat(4,1fr);
+
+            }
+
+            .milestones {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+
+            }
+
+        }
+
+
+        @media(max-width:450px) {
+
+            .week {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <div class="header">
+
+        <div>
+
+            <h1>
+                🔥 Study Streak
+            </h1>
+
+            <p>
+                Build consistency. Keep learning. Don't break the chain.
+            </p>
+
+        </div>
+
+
+        <a
+            href="/dashboard"
+            class="back-btn">
+
+            ← Dashboard
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <section class="hero">
+
+
+        <div class="fire-circle">
+
+            <div class="fire-inner">
+
+                <div class="fire-icon">
+                    🔥
+                </div>
+
+                <div class="streak-number">
+                    {{ current_streak }}
+                </div>
+
+                <div class="streak-label">
+                    DAY STREAK
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-text">
+
+            <h2>
+
+                {% if current_streak >= 7 %}
+
+                    You're on fire! 🔥
+
+                {% elif current_streak >= 3 %}
+
+                    Great momentum! 🚀
+
+                {% elif current_streak == 1 %}
+
+                    Your streak has started! 🌟
+
+                {% else %}
+
+                    Start your streak today! ✨
+
+                {% endif %}
+
+            </h2>
+
+
+            <p>
+
+                Complete an academic activity every day to maintain
+                your study streak. Consistent progress helps you build
+                a strong study routine.
+
+            </p>
+
+
+            <span class="motivation">
+
+                {% if current_streak >= 7 %}
+
+                    🏆 One week completed!
+
+                {% elif current_streak >= 3 %}
+
+                    💪 Keep going!
+
+                {% elif current_streak == 1 %}
+
+                    🌱 Day one complete!
+
+                {% else %}
+
+                    🎯 Your next goal: 1 day
+
+                {% endif %}
+
+            </span>
+
+
+            <form
+                action="/mark-streak"
+                method="POST"
+                class="mark-form">
+
+                <button
+                    type="submit"
+                    class="mark-btn">
+
+                    ✅ Mark Today Complete
+
+                </button>
+
+            </form>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================================
+         STATS
+    ========================================== -->
+
+    <section class="stats">
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                🔥
+            </div>
+
+            <span class="stat-label">
+                Current Streak
+            </span>
+
+            <strong class="stat-value">
+                {{ current_streak }} days
+            </strong>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                🏆
+            </div>
+
+            <span class="stat-label">
+                Best Streak
+            </span>
+
+            <strong class="stat-value">
+                {{ best_streak }} days
+            </strong>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                📅
+            </div>
+
+            <span class="stat-label">
+                Last Activity
+            </span>
+
+            <strong class="stat-value">
+
+                {% if last_activity %}
+
+                    {{ last_activity }}
+
+                {% else %}
+
+                    Not started
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================================
+         WEEKLY TRACKER
+    ========================================== -->
+
+    <section class="card">
+
+        <div class="card-heading">
+
+            <h2>
+                📅 Consistency Tracker
+            </h2>
+
+            <p>
+                Your streak count reflects consecutive completed days.
+            </p>
+
+        </div>
+
+
+        <div class="week">
+
+
+            <div class="day">
+
+                <div class="day-name">
+                    MON
+                </div>
+
+                <div class="day-dot">
+                    📚
+                </div>
+
+                <div class="day-caption">
+                    Study
+                </div>
+
+            </div>
+
+
+            <div class="day">
+
+                <div class="day-name">
+                    TUE
+                </div>
+
+                <div class="day-dot">
+                    📚
+                </div>
+
+                <div class="day-caption">
+                    Study
+                </div>
+
+            </div>
+
+
+            <div class="day">
+
+                <div class="day-name">
+                    WED
+                </div>
+
+                <div class="day-dot">
+                    📚
+                </div>
+
+                <div class="day-caption">
+                    Study
+                </div>
+
+            </div>
+
+
+            <div class="day">
+
+                <div class="day-name">
+                    THU
+                </div>
+
+                <div class="day-dot">
+                    📚
+                </div>
+
+                <div class="day-caption">
+                    Study
+                </div>
+
+            </div>
+
+
+            <div class="day">
+
+                <div class="day-name">
+                    FRI
+                </div>
+
+                <div class="day-dot">
+                    📚
+                </div>
+
+                <div class="day-caption">
+                    Study
+                </div>
+
+            </div>
+
+
+            <div class="day">
+
+                <div class="day-name">
+                    SAT
+                </div>
+
+                <div class="day-dot">
+                    📚
+                </div>
+
+                <div class="day-caption">
+                    Study
+                </div>
+
+            </div>
+
+
+            <div class="day">
+
+                <div class="day-name">
+                    SUN
+                </div>
+
+                <div class="day-dot">
+                    📚
+                </div>
+
+                <div class="day-caption">
+                    Study
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         MILESTONES
+    ========================================== -->
+
+    <section class="card">
+
+        <div class="card-heading">
+
+            <h2>
+                🏆 Streak Milestones
+            </h2>
+
+            <p>
+                Keep building your consistency to unlock milestones.
+            </p>
+
+        </div>
+
+
+        <div class="milestones">
+
+
+            <div
+                class="milestone
+                {% if current_streak < 3 %}
+                    locked
+                {% endif %}">
+
+                <div class="milestone-icon">
+                    🌱
+                </div>
+
+                <h3>
+                    3 Days
+                </h3>
+
+                <p>
+                    Getting Started
+                </p>
+
+            </div>
+
+
+            <div
+                class="milestone
+                {% if current_streak < 7 %}
+                    locked
+                {% endif %}">
+
+                <div class="milestone-icon">
+                    🔥
+                </div>
+
+                <h3>
+                    7 Days
+                </h3>
+
+                <p>
+                    One Week
+                </p>
+
+            </div>
+
+
+            <div
+                class="milestone
+                {% if current_streak < 14 %}
+                    locked
+                {% endif %}">
+
+                <div class="milestone-icon">
+                    ⚡
+                </div>
+
+                <h3>
+                    14 Days
+                </h3>
+
+                <p>
+                    Consistent Learner
+                </p>
+
+            </div>
+
+
+            <div
+                class="milestone
+                {% if current_streak < 30 %}
+                    locked
+                {% endif %}">
+
+                <div class="milestone-icon">
+                    👑
+                </div>
+
+                <h3>
+                    30 Days
+                </h3>
+
+                <p>
+                    Study Champion
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         STATUS
+    ========================================== -->
+
+    <section class="card">
+
+        <div class="status">
+
+            <div class="status-dot">
+            </div>
+
+            <div class="status-text">
+
+                <strong>
+                    Streak system active.
+                </strong>
+
+                Mark your academic progress once per day
+                to keep your current streak alive.
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <div class="footer">
+
+        EduNest · Your All-in-One Student Companion ✨
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
